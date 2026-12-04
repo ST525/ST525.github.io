@@ -44,6 +44,8 @@ function setupSwitcher(stage) {
     if (screen) {
       screen.classList.toggle('is-pointer', !!byPointer);
       screen.focus({ preventScroll: true });
+      // On narrow screens the list sits under the player: bring it back.
+      shots[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
   }
   items.forEach(function (item) {
