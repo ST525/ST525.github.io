@@ -3,9 +3,9 @@
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
-/* Theatre strip across the whole page; the player sits centred in it, as wide
-   as the viewport allows while the picture still fits on screen. The playhead
-   lines stick up --comp-head past the picture's top edge, so leave room. */
+/* Full-bleed player: the picture spans the whole page width, with the ruler
+   and transport the same width underneath. The playhead lines stick up
+   --comp-head past the picture's top edge, so leave room. */
 .comp-theatre {
   --comp-head: 14px;
   padding-top: var(--comp-head);
@@ -13,9 +13,7 @@
 }
 
 .comp-player {
-  /* Never narrower than 480px (or the page), however short the window. */
-  width: min(100%, max(480px, calc((100vh - var(--header-h) - 200px) * 16 / 9)));
-  margin: 0 auto;
+  width: 100%;
   background: #161616;
 }
 
@@ -365,7 +363,6 @@
 @media (max-width: 640px) {
   .comp-tag { font-size: 0.58rem; padding: 0.22rem 0.5rem; letter-spacing: 0.1em; }
   .comp-theatre { --comp-head: 12px; }
-  .comp-player { width: 100%; }
   .comp-line::after { width: 6px; margin-left: -3px; }
   .comp-transport { gap: 1rem; }
   .comp-pass { font-size: 0.65rem; padding: 0.35rem 0.7rem 0.35rem 0.55rem; }
