@@ -1,6 +1,11 @@
-{% for shot in include.section.breakdowns %}
-<section class="container comp-stage" data-comp-breakdown data-cols="{{ shot.cols }}" data-rows="{{ shot.rows }}">
-  <div class="comp-screen" style="background-image: url('{{ shot.poster }}')" tabindex="0" aria-label="{{ shot.title }} breakdown. Drag the lines across the shot to pull each pass over the one before; space plays and pauses.">
+<section class="comp-stage" data-comp-stage>
+  <div class="comp-theatre">
+  <div class="comp-theatre-inner">
+  <div class="comp-shots">
+  {% for shot in include.section.breakdowns %}
+  <div class="comp-shot{% if forloop.first %} is-active{% endif %}" data-comp-breakdown data-comp-info="comp-info-{{ forloop.index }}" data-cols="{{ shot.cols }}" data-rows="{{ shot.rows }}"{% unless forloop.first %} hidden{% endunless %}>
+  <div class="comp-player" data-comp-player>
+  <div class="comp-screen" style="background-image: url('{{ shot.poster }}')" tabindex="0" aria-label="{{ shot.title }} breakdown. Drag the lines across the shot to pull each pass over the one before; left and right arrows step one frame, space plays and pauses.">
     <video class="comp-source" src="{{ shot.src }}" muted loop playsinline preload="metadata" aria-hidden="true"></video>
     <div class="comp-frame" data-comp-frame>
       <canvas class="comp-canvas" width="1280" height="720" aria-hidden="true"></canvas>
@@ -11,25 +16,50 @@
       </div>
       {% endfor %}
     </div>
-    <div class="comp-bar">
-      <button type="button" class="comp-ctl" data-comp-play aria-label="Pause">
-        <svg class="comp-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        <svg class="comp-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+  </div>
+  <div class="comp-bar">
+    <div class="comp-timeline" data-comp-timeline>
+      <canvas class="comp-ruler" data-comp-ruler aria-hidden="true"></canvas>
+      <input type="range" class="comp-scrub" data-comp-scrub min="0" max="119" step="1" value="0" aria-label="Frame">
+    </div>
+    <div class="comp-transport">
+      <button type="button" class="comp-ctl" data-comp-step="-1" aria-label="Previous frame">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h2v12H7zm10 0v12L9.5 12z"/></svg>
       </button>
-      <input type="range" class="comp-scrub" data-comp-scrub min="0" max="1000" step="1" value="0" aria-label="Seek">
-      <span class="comp-time" data-comp-time>0:00 / 0:00</span>
-      <button type="button" class="comp-ctl" data-comp-full aria-label="Full screen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      <button type="button" class="comp-ctl comp-ctl--play" data-comp-play aria-label="Pause">
+        <svg class="comp-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="comp-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12"/></svg>
+      </button>
+      <button type="button" class="comp-ctl" data-comp-step="1" aria-label="Next frame">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6h2v12h-2zM7 6v12l7.5-6z"/></svg>
       </button>
     </div>
   </div>
+  </div>
+  </div>
+  {% endfor %}
+  </div>
+  <aside class="comp-list" aria-label="Shots">
+    <div class="comp-list-scroll" data-comp-list>
+      {% for shot in include.section.breakdowns %}
+      <button type="button" class="comp-list-item{% if forloop.first %} is-active{% endif %}" data-comp-select="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+        <img src="{{ shot.poster }}" alt="" loading="lazy" decoding="async">
+        <span>{{ shot.title }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <button type="button" class="comp-list-more" data-comp-more aria-label="More shots">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </aside>
+  </div>
+  </div>
 
+  <div class="container">
+  {% for shot in include.section.breakdowns %}
+  <div class="comp-shot-info{% if forloop.first %} is-active{% endif %}" id="comp-info-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
   <div class="comp-info">
     <h2 class="comp-title">{{ shot.title }}</h2>
-    <ul class="comp-tags">
-      {% assign tags = shot.meta | split: ' · ' %}
-      {% for tag in tags %}<li>{{ tag }}</li>{% endfor %}
-    </ul>
   </div>
 
   <p class="comp-hint">Drag the lines across the shot like curtains: each one pulls the next pass over the one before. Pick a pass below to see it on its own.</p>
@@ -39,5 +69,7 @@
     {% endfor %}
     <li><button type="button" class="comp-pass comp-pass--all" data-comp-spread>Show all</button></li>
   </ol>
+  </div>
+  {% endfor %}
+  </div>
 </section>
-{% endfor %}

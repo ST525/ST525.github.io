@@ -49,9 +49,10 @@ sections:
   url: /projects/compositing/
   title: Compositing
   description: Shot breakdowns — drag the curtain lines across the shot to pull each pass over the one before.
+  hero: false
   items:
   - title: Burning Skeleton
-    meta: Breakdown · 5 passes
+    meta: Breakdown · 3 passes
     href: /projects/compositing/
     src: /assets/video/fire_effects.mp4
     preview: /assets/video/previews/fire_effects.mp4
@@ -60,17 +61,79 @@ sections:
     size: wide
   breakdowns:
   - title: Burning Skeleton
-    meta: Breakdown · Anatomy walk · 5 passes
+    meta: Breakdown · Anatomy walk · 3 passes
     src: /assets/video/comp/breakdown_tiles.mp4
     poster: /assets/video/comp/breakdown_poster.jpg
     cols: 2
-    rows: 3
+    rows: 2
     stages:
-    - label: Colour art
-    - label: Fire FX
     - label: Smoke blocking
     - label: Lighting
     - label: Final comp
+  - title: Storm at Sea
+    meta: Placeholder
+    src: /assets/video/ocean_effects.mp4
+    poster: /assets/video/posters/ocean_effects.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: Flickering Light
+    meta: Placeholder
+    src: /assets/video/fly_effects.mp4
+    poster: /assets/video/posters/fly_effects.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: Drain Water
+    meta: Placeholder
+    src: /assets/video/pond_effects.mp4
+    poster: /assets/video/posters/pond_effects.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: Flag in the Wind
+    meta: Placeholder
+    src: /assets/video/flag_effects.mp4
+    poster: /assets/video/posters/flag_effects.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: Into the Cave
+    meta: Placeholder
+    src: /assets/video/cave_character.mp4
+    poster: /assets/video/posters/cave_character.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: The Reveal
+    meta: Placeholder
+    src: /assets/video/reveal_character.mp4
+    poster: /assets/video/posters/reveal_character.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: Hang
+    meta: Placeholder
+    src: /assets/video/hang_mm.mp4
+    poster: /assets/video/posters/hang_mm.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: House
+    meta: Placeholder
+    src: /assets/video/house_mm.mp4
+    poster: /assets/video/posters/house_mm.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
 - id: '03'
   slug: character
   url: /projects/character/
