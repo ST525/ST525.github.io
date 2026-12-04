@@ -34,6 +34,9 @@
 .comp-player:fullscreen {
   display: flex;
   flex-direction: column;
+  /* Keep the band the grips stick up into inside the viewport. */
+  margin-top: 0;
+  padding-top: var(--comp-head);
   background: #000;
 }
 
