@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign section = site.data.projects.sections | where: "slug", page.section | first %}
 {% if section.hero == false %}
-<div class="container project-section-corner">
+<div class="project-section-corner">
   <a class="project-section-back" href="/projects/">← All projects</a>
 </div>
 {% else %}

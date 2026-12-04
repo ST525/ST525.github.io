@@ -1,5 +1,6 @@
 {% for shot in include.section.breakdowns %}
-<section class="container comp-stage" data-comp-breakdown data-cols="{{ shot.cols }}" data-rows="{{ shot.rows }}">
+<section class="comp-stage" data-comp-breakdown data-cols="{{ shot.cols }}" data-rows="{{ shot.rows }}">
+  <div class="comp-theatre">
   <div class="comp-player" data-comp-player>
   <div class="comp-screen" style="background-image: url('{{ shot.poster }}')" tabindex="0" aria-label="{{ shot.title }} breakdown. Drag the lines across the shot to pull each pass over the one before; left and right arrows step one frame, space plays and pauses.">
     <video class="comp-source" src="{{ shot.src }}" muted loop playsinline preload="metadata" aria-hidden="true"></video>
@@ -32,7 +33,9 @@
     </div>
   </div>
   </div>
+  </div>
 
+  <div class="container">
   <div class="comp-info">
     <h2 class="comp-title">{{ shot.title }}</h2>
     <ul class="comp-tags">
@@ -48,5 +51,6 @@
     {% endfor %}
     <li><button type="button" class="comp-pass comp-pass--all" data-comp-spread>Show all</button></li>
   </ol>
+  </div>
 </section>
 {% endfor %}

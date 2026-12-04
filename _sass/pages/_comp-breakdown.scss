@@ -3,13 +3,19 @@
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
-/* The picture, then the timeline bar; square-cornered like a timeline panel.
-   The playhead lines stick up --comp-head past the top edge, so leave room. */
+/* Theatre strip across the whole page; the player sits centred in it, as wide
+   as the viewport allows while the picture still fits on screen. The playhead
+   lines stick up --comp-head past the picture's top edge, so leave room. */
+.comp-theatre {
+  --comp-head: 14px;
+  padding-top: var(--comp-head);
+  background: #0e0e0e;
+}
+
 .comp-player {
-  --comp-head: 16px;
-  margin-top: var(--comp-head);
+  width: min(100%, calc((100vh - var(--header-h) - 200px) * 16 / 9));
+  margin: 0 auto;
   background: #161616;
-  box-shadow: 0 40px 80px -40px var(--shadow-media);
 }
 
 .comp-screen {
@@ -85,9 +91,9 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: 12px;
+  width: 8px;
   height: var(--comp-head);
-  margin-left: -6px;
+  margin-left: -4px;
   background: var(--playhead);
   clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
   transition: transform 0.2s var(--ease);
@@ -357,8 +363,9 @@
 
 @media (max-width: 640px) {
   .comp-tag { font-size: 0.58rem; padding: 0.22rem 0.5rem; letter-spacing: 0.1em; }
-  .comp-player { --comp-head: 14px; }
-  .comp-line::after { width: 10px; margin-left: -5px; }
+  .comp-theatre { --comp-head: 12px; }
+  .comp-player { width: 100%; }
+  .comp-line::after { width: 6px; margin-left: -3px; }
   .comp-transport { gap: 1rem; }
   .comp-pass { font-size: 0.65rem; padding: 0.35rem 0.7rem 0.35rem 0.55rem; }
 }
