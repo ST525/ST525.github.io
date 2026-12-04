@@ -12,11 +12,86 @@
   background: #0e0e0e;
 }
 
-.comp-player {
+.comp-theatre-inner {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0 var(--pad-x);
+}
+
+.comp-shots {
   /* Never narrower than 480px (or the page), however short the window. */
   width: min(100%, max(480px, calc((100vh - var(--header-h) - 200px) * 16 / 9)));
-  margin: 0 auto;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.comp-player {
   background: #161616;
+}
+
+/* Side list of shots to switch between. */
+.comp-list {
+  flex: none;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.comp-list-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid transparent;
+  background: #161616;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.comp-list-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.comp-list-item span {
+  display: block;
+  padding: 0.4rem 0.55rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.comp-list-item:hover,
+.comp-list-item.is-active {
+  color: #fff;
+}
+
+.comp-list-item:hover img,
+.comp-list-item.is-active img {
+  opacity: 1;
+}
+
+.comp-list-item.is-active {
+  border-color: var(--accent);
+}
+
+.comp-list-item:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.comp-shot[hidden],
+.comp-shot-info[hidden] {
+  display: none;
 }
 
 .comp-screen {
@@ -280,23 +355,6 @@
   margin-right: auto;
 }
 
-.comp-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  list-style: none;
-}
-
-.comp-tags li {
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 .comp-hint {
   max-width: 60ch;
   margin: 0 0 1rem;
@@ -361,6 +419,14 @@
 .comp-pass--all {
   color: var(--accent);
   border-style: dashed;
+}
+
+@media (max-width: 900px) {
+  .comp-theatre-inner { flex-direction: column; align-items: stretch; padding: 0; }
+  .comp-shots { width: 100%; }
+  .comp-list { width: auto; flex-direction: row; gap: 0.4rem; padding: 0.5rem var(--pad-x) 0.75rem; }
+  .comp-list-item { flex: 1; min-width: 0; }
+  .comp-list-item span { font-size: 0.58rem; padding: 0.3rem 0.4rem 0.4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 
 @media (max-width: 640px) {

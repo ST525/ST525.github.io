@@ -2,7 +2,53 @@
 // lines across the picture choose which pass shows on either side of them,
 // so the passes stay frame-locked while the shot plays.
 export function initCompBreakdown() {
-  document.querySelectorAll('[data-comp-breakdown]').forEach(setup);
+  const shots = document.querySelectorAll('[data-comp-breakdown]');
+  if (!shots.length) return;
+  shots.forEach(setup);
+  document.querySelectorAll('[data-comp-stage]').forEach(setupSwitcher);
+
+  // Space plays and pauses the shot on show from anywhere on the page (so it
+  // works on arrival, before anything has been clicked) instead of scrolling.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== ' ' || e.defaultPrevented) return;
+    const t = e.target;
+    if (t && (t.closest('button, input, select, textarea, a, [contenteditable]'))) return;
+    const shot = Array.from(shots).find(function (el) { return !el.hidden && el.compToggle; });
+    if (!shot) return;
+    shot.compToggle();
+    e.preventDefault();
+  });
+}
+
+// Side list: show one shot (player + info) at a time.
+function setupSwitcher(stage) {
+  const shots = Array.from(stage.querySelectorAll('[data-comp-breakdown]'));
+  const items = Array.from(stage.querySelectorAll('[data-comp-select]'));
+  if (shots.length < 2) return;
+  function select(k, byPointer) {
+    shots.forEach(function (shot, i) {
+      const on = i === k;
+      shot.hidden = !on;
+      shot.classList.toggle('is-active', on);
+      const info = document.getElementById(shot.dataset.compInfo || '');
+      if (info) { info.hidden = !on; info.classList.toggle('is-active', on); }
+    });
+    items.forEach(function (item, i) {
+      item.classList.toggle('is-active', i === k);
+      item.setAttribute('aria-pressed', i === k ? 'true' : 'false');
+    });
+    // The newly shown shot had no size while hidden: redo its ruler and tags.
+    window.dispatchEvent(new Event('resize'));
+    // Hand focus to the shown shot so space and the arrow keys drive it.
+    const screen = shots[k] && shots[k].querySelector('.comp-screen');
+    if (screen) {
+      screen.classList.toggle('is-pointer', !!byPointer);
+      screen.focus({ preventScroll: true });
+    }
+  }
+  items.forEach(function (item) {
+    item.addEventListener('click', function (e) { select(Number(item.dataset.compSelect) || 0, e.detail > 0); });
+  });
 }
 
 function setup(root) {
@@ -19,8 +65,10 @@ function setup(root) {
   const lines = Array.from(root.querySelectorAll('[data-comp-line]'));
   const count = lines.length + 1;
   const firstTag = root.querySelector('[data-comp-tag-first]');
-  const passes = Array.from(root.querySelectorAll('[data-comp-pass]'));
-  const spreadBtn = root.querySelector('[data-comp-spread]');
+  // The pass buttons live in the shot's info block below the theatre.
+  const info = document.getElementById(root.dataset.compInfo || '') || root;
+  const passes = Array.from(info.querySelectorAll('[data-comp-pass]'));
+  const spreadBtn = info.querySelector('[data-comp-spread]');
   const playBtn = root.querySelector('[data-comp-play]');
   const fps = Number(root.dataset.fps) || 24;
   const scrub = root.querySelector('[data-comp-scrub]');
@@ -182,6 +230,7 @@ function setup(root) {
   function togglePlay() {
     if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
   }
+  root.compToggle = togglePlay;
 
   video.addEventListener('loadeddata', function () { requestDraw(); syncTime(); drawRuler(); });
   function onMeta() {
@@ -300,6 +349,7 @@ function setup(root) {
   screen.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x;
+    if (!pos.length) return;
     if (drag.index < 0) {
       if (Math.abs(dx) < 3) return;
       grab(dx < 0 ? Math.min.apply(null, drag.tied) : Math.max.apply(null, drag.tied));

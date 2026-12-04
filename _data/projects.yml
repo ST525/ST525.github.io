@@ -70,6 +70,22 @@ sections:
     - label: Smoke blocking
     - label: Lighting
     - label: Final comp
+  - title: Storm at Sea
+    meta: Placeholder
+    src: /assets/video/ocean_effects.mp4
+    poster: /assets/video/posters/ocean_effects.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: Flickering Light
+    meta: Placeholder
+    src: /assets/video/fly_effects.mp4
+    poster: /assets/video/posters/fly_effects.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
 - id: '03'
   slug: character
   url: /projects/character/
