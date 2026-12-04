@@ -20,7 +20,9 @@
   user-select: none;
 }
 
-.comp-screen:focus-visible {
+/* Focus ring only when focus arrived from the keyboard; clicking the picture
+   focuses it too (for the keys), and should not draw a ring. */
+.comp-screen:focus-visible:not(.is-pointer) {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }

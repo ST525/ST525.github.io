@@ -234,6 +234,7 @@ function setup(root) {
     });
   });
   player.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') screen.classList.remove('is-pointer');
     const tag = e.target && e.target.tagName;
     if (tag === 'BUTTON' || tag === 'INPUT') return;
     if (e.key === ' ' || e.key === 'k') togglePlay();
@@ -271,6 +272,7 @@ function setup(root) {
     screen.setPointerCapture(e.pointerId);
     // preventDefault() below stops the click focusing anything; focus the
     // line under the pointer, or the screen, so the keys work straight away.
+    screen.classList.add('is-pointer');
     (e.target.closest('[data-comp-line]') || screen).focus({ preventScroll: true });
     e.preventDefault();
   });
