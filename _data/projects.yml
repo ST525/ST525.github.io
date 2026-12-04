@@ -49,6 +49,7 @@ sections:
   url: /projects/compositing/
   title: Compositing
   description: Shot breakdowns — drag the curtain lines across the shot to pull each pass over the one before.
+  hero: false
   items:
   - title: Burning Skeleton
     meta: Breakdown · 3 passes

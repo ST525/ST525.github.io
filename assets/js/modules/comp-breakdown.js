@@ -25,7 +25,8 @@ function setup(root) {
   const fps = Number(root.dataset.fps) || 24;
   const scrub = root.querySelector('[data-comp-scrub]');
   const timeEl = root.querySelector('[data-comp-time]');
-  const fullBtn = root.querySelector('[data-comp-full]');
+  const stepBtns = Array.from(root.querySelectorAll('[data-comp-step]'));
+  const ruler = root.querySelector('[data-comp-ruler]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // pos[i] is where line i sits (0..1); pass i shows left of it, pass i+1 right.
@@ -53,7 +54,6 @@ function setup(root) {
       tileH = video.videoHeight / rows;
       canvas.width = tileW;
       canvas.height = tileH;
-      fitFrame();
     }
     const w = canvas.width;
     const h = canvas.height;
@@ -85,10 +85,38 @@ function setup(root) {
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   }
 
+  function frames() {
+    return Math.max(1, Math.round((video.duration || 0) * fps));
+  }
+
   function syncTime() {
     if (!video.duration) return;
-    if (scrub && !scrubbing) scrub.value = String(Math.round((video.currentTime / video.duration) * 1000));
+    if (scrub && !scrubbing) scrub.value = String(Math.min(frames() - 1, Math.floor(video.currentTime * fps + 1e-3)));
     if (timeEl) timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
+  }
+
+  // Tick ruler under the picture: a tick per frame, taller every second.
+  function drawRuler() {
+    if (!ruler || !video.duration) return;
+    const w = ruler.clientWidth;
+    const h = ruler.clientHeight;
+    if (!w || !h) return;
+    const dpr = window.devicePixelRatio || 1;
+    ruler.width = Math.round(w * dpr);
+    ruler.height = Math.round(h * dpr);
+    const g = ruler.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    const n = frames();
+    const pad = 9;
+    const span = w - pad * 2;
+    const minor = n / span > 0.5 ? Math.ceil(n / span * 2) : 1;
+    g.fillStyle = 'rgba(255, 255, 255, 0.55)';
+    for (let f = 0; f < n; f += minor) {
+      const x = Math.round(pad + (f / (n - 1 || 1)) * span);
+      const major = f % fps === 0;
+      g.fillRect(x, major ? 2 : h - 8, 1, major ? h - 2 : 6);
+    }
   }
 
   // With reduced motion the video never plays, and preload="metadata" alone
@@ -97,21 +125,6 @@ function setup(root) {
     if (video.readyState >= 2 || video.seeking) return;
     if (video.readyState >= 1) video.currentTime = video.currentTime;
     else video.addEventListener('loadedmetadata', ensureFrame, { once: true });
-  }
-
-  // In fullscreen the screen fills the viewport above the timeline bar, so
-  // size the frame to the tile's aspect and let CSS centre it; elsewhere it
-  // fills the screen.
-  function fitFrame() {
-    if (!frame) return;
-    if (!document.fullscreenElement || !tileW) {
-      frame.style.width = '';
-      frame.style.height = '';
-      return;
-    }
-    const s = Math.min(screen.clientWidth / tileW, screen.clientHeight / tileH);
-    frame.style.width = Math.round(tileW * s) + 'px';
-    frame.style.height = Math.round(tileH * s) + 'px';
   }
 
   // A pass's tag only shows when its band is wide enough to hold it.
@@ -169,9 +182,12 @@ function setup(root) {
   }
 
   video.addEventListener('loadeddata', function () { requestDraw(); syncTime(); });
-  video.addEventListener('loadedmetadata', ensureFrame);
-  document.addEventListener('fullscreenchange', fitFrame);
-  window.addEventListener('resize', function () { fitFrame(); layout(); });
+  video.addEventListener('loadedmetadata', function () {
+    if (scrub) scrub.max = String(frames() - 1);
+    drawRuler();
+    ensureFrame();
+  });
+  window.addEventListener('resize', function () { drawRuler(); layout(); });
   video.addEventListener('seeked', function () { requestDraw(); syncTime(); });
   video.addEventListener('play', function () {
     setPlaying(true);
@@ -186,7 +202,7 @@ function setup(root) {
   if (scrub) {
     scrub.addEventListener('pointerdown', function () { scrubbing = true; });
     scrub.addEventListener('input', function () {
-      if (video.duration) video.currentTime = (Number(scrub.value) / 1000) * video.duration;
+      if (video.duration) video.currentTime = Math.min(video.duration, (Number(scrub.value) + 0.01) / fps);
       if (timeEl) timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
     });
     scrub.addEventListener('change', function () { scrubbing = false; });
@@ -198,16 +214,9 @@ function setup(root) {
   });
   if (spreadBtn) spreadBtn.addEventListener('click', spread);
 
-  if (fullBtn) {
-    if (player.requestFullscreen) {
-      fullBtn.addEventListener('click', function () {
-        if (document.fullscreenElement) document.exitFullscreen();
-        else player.requestFullscreen().catch(function () {});
-      });
-    } else {
-      fullBtn.hidden = true;
-    }
-  }
+  stepBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { stepFrame(Number(btn.dataset.compStep) || 1); });
+  });
 
   // Keyboard, anywhere on the player: left/right step one frame (pausing),
   // space or k plays and pauses. A focused line nudges with up/down (or

@@ -14,11 +14,22 @@
     </div>
   </div>
   <div class="comp-bar">
-    <input type="range" class="comp-scrub" data-comp-scrub min="0" max="1000" step="1" value="0" aria-label="Seek">
-    <span class="comp-time" data-comp-time>0:00 / 0:00</span>
-    <button type="button" class="comp-ctl" data-comp-full aria-label="Full screen">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-    </button>
+    <div class="comp-timeline" data-comp-timeline>
+      <canvas class="comp-ruler" data-comp-ruler aria-hidden="true"></canvas>
+      <input type="range" class="comp-scrub" data-comp-scrub min="0" max="119" step="1" value="0" aria-label="Frame">
+    </div>
+    <div class="comp-transport">
+      <button type="button" class="comp-ctl" data-comp-step="-1" aria-label="Previous frame">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h2v12H7zm10 0v12L9.5 12z"/></svg>
+      </button>
+      <button type="button" class="comp-ctl comp-ctl--play" data-comp-play aria-label="Pause">
+        <svg class="comp-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="comp-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+      <button type="button" class="comp-ctl" data-comp-step="1" aria-label="Next frame">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6h2v12h-2zM7 6v12l7.5-6z"/></svg>
+      </button>
+    </div>
   </div>
   </div>
 

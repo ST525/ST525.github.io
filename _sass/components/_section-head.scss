@@ -76,3 +76,15 @@
 .project-section-back:focus-visible {
   color: var(--accent);
 }
+
+/* Pages without a hero: just the back link, tucked in the top corner. */
+.project-section-corner {
+  padding-top: 1.25rem;
+  padding-bottom: 1.5rem;
+}
+
+.project-section-corner .project-section-back {
+  display: inline-block;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+}

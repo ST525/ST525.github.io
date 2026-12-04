@@ -6,7 +6,7 @@
 /* The picture, then the timeline bar; square-cornered like a timeline panel.
    The playhead lines stick up --comp-head past the top edge, so leave room. */
 .comp-player {
-  --comp-head: 26px;
+  --comp-head: 16px;
   margin-top: var(--comp-head);
   background: #161616;
   box-shadow: 0 40px 80px -40px var(--shadow-media);
@@ -31,22 +31,6 @@
   outline: none;
 }
 
-.comp-player:fullscreen {
-  display: flex;
-  flex-direction: column;
-  /* Keep the band the grips stick up into inside the viewport. */
-  margin-top: 0;
-  padding-top: var(--comp-head);
-  background: #000;
-}
-
-.comp-player:fullscreen .comp-screen {
-  flex: 1;
-  min-height: 0;
-  aspect-ratio: auto;
-  background-size: contain;
-}
-
 .comp-source {
   /* Full size under the canvas: WebKit stops handing frames to drawImage()
      once the video element itself is scrolled out of view. */
@@ -62,15 +46,6 @@
   position: absolute;
   inset: 0;
   cursor: ew-resize;
-}
-
-/* Fullscreen: the frame is sized to the video's aspect by fitFrame() and
-   centred, so the wipe line and the drawn cut share one box. */
-.comp-player:fullscreen .comp-frame {
-  inset: auto;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }
 
 .comp-canvas {
@@ -89,7 +64,6 @@
   width: 2px;
   margin-left: -1px;
   background: var(--playhead);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
   cursor: ew-resize;
   touch-action: none;
 }
@@ -111,13 +85,12 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: 18px;
-  height: 24px;
-  margin-left: -9px;
+  width: 12px;
+  height: var(--comp-head);
+  margin-left: -6px;
   background: var(--playhead);
-  clip-path: polygon(0 0, 100% 0, 100% 66%, 50% 100%, 0 66%);
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
-  transition: transform 0.2s var(--ease), filter 0.2s ease;
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+  transition: transform 0.2s var(--ease);
   transform-origin: 50% 0;
 }
 
@@ -135,9 +108,8 @@
   outline: none;
 }
 
-.comp-line:focus-visible::after,
-.comp-line.is-grab::after {
-  filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+.comp-line:focus-visible::after {
+  box-shadow: 0 0 0 2px #fff;
 }
 
 .comp-tag {
@@ -174,33 +146,99 @@
 }
 
 .comp-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.55rem 0.9rem;
+  padding: 0.35rem 0.6rem 0.5rem;
   background: #161616;
   color: #fff;
+}
+
+/* Tick ruler with the blue frame marker riding over it. */
+.comp-timeline {
+  position: relative;
+  height: 28px;
+}
+
+.comp-ruler {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.comp-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.comp-scrub::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.comp-scrub::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.comp-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 20px;
+  margin-top: 0;
+  border: none;
+  border-radius: 0;
+  background: #3d8ef5;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+}
+
+.comp-scrub::-moz-range-thumb {
+  width: 18px;
+  height: 20px;
+  border: none;
+  border-radius: 0;
+  background: #3d8ef5;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+}
+
+.comp-scrub:hover::-webkit-slider-thumb { background: #6aaaff; }
+.comp-scrub:hover::-moz-range-thumb { background: #6aaaff; }
+
+.comp-scrub:focus-visible {
+  outline: 2px solid #3d8ef5;
+  outline-offset: 2px;
+}
+
+/* Step back, play/pause, step forward, centred under the ruler. */
+.comp-transport {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.4rem;
+  padding-top: 0.3rem;
 }
 
 .comp-ctl {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(18, 18, 18, 0.5);
-  color: #fff;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
   cursor: pointer;
-  flex: none;
-  transition: background 0.25s ease, border-color 0.25s ease;
+  transition: color 0.2s ease;
 }
 
-.comp-ctl:hover,
-.comp-ctl[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
+.comp-ctl:hover {
+  color: #fff;
 }
 
 .comp-ctl:focus-visible {
@@ -209,70 +247,14 @@
 }
 
 .comp-ctl svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   fill: currentColor;
 }
 
 .comp-icon-pause { display: none; }
 .is-playing .comp-icon-play { display: none; }
 .is-playing .comp-icon-pause { display: block; }
-
-.comp-time {
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.8);
-  flex: none;
-}
-
-.comp-scrub {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 20px;
-  background: transparent;
-  cursor: pointer;
-  margin: 0;
-}
-
-.comp-scrub { flex: 1; min-width: 0; }
-
-.comp-scrub::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--comp-track, rgba(255, 255, 255, 0.3));
-}
-
-.comp-scrub::-moz-range-track {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--comp-track, rgba(255, 255, 255, 0.3));
-}
-
-.comp-scrub::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 14px;
-  height: 14px;
-  margin-top: -5px;
-  border-radius: 50%;
-  background: #fff;
-  border: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-}
-
-.comp-scrub::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fff;
-  border: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-}
-
-.comp-scrub:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
 
 .comp-info {
   display: flex;
@@ -375,9 +357,8 @@
 
 @media (max-width: 640px) {
   .comp-tag { font-size: 0.58rem; padding: 0.22rem 0.5rem; letter-spacing: 0.1em; }
-  .comp-player { --comp-head: 22px; }
-  .comp-bar { padding: 0.45rem 0.6rem; }
-  .comp-line::after { width: 16px; height: 20px; margin-left: -8px; }
+  .comp-player { --comp-head: 14px; }
+  .comp-line::after { width: 10px; margin-left: -5px; }
+  .comp-transport { gap: 1rem; }
   .comp-pass { font-size: 0.65rem; padding: 0.35rem 0.7rem 0.35rem 0.55rem; }
-  .comp-time { display: none; }
 }
