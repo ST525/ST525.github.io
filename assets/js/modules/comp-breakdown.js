@@ -181,12 +181,15 @@ function setup(root) {
     if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
   }
 
-  video.addEventListener('loadeddata', function () { requestDraw(); syncTime(); });
-  video.addEventListener('loadedmetadata', function () {
+  video.addEventListener('loadeddata', function () { requestDraw(); syncTime(); drawRuler(); });
+  function onMeta() {
     if (scrub) scrub.max = String(frames() - 1);
     drawRuler();
     ensureFrame();
-  });
+  }
+  // Metadata may already be in by the time this module runs.
+  if (video.readyState >= 1) onMeta();
+  else video.addEventListener('loadedmetadata', onMeta);
   window.addEventListener('resize', function () { drawRuler(); layout(); });
   video.addEventListener('seeked', function () { requestDraw(); syncTime(); });
   video.addEventListener('play', function () {
