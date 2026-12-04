@@ -3,11 +3,11 @@
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
-/* A dark ruler strip the playhead grips sit on, the picture, then the
-   timeline bar; square-cornered like a timeline panel. */
+/* The picture, then the timeline bar; square-cornered like a timeline panel.
+   The playhead lines stick up --comp-head past the top edge, so leave room. */
 .comp-player {
   --comp-head: 26px;
-  padding-top: var(--comp-head);
+  margin-top: var(--comp-head);
   background: #161616;
   box-shadow: 0 40px 80px -40px var(--shadow-media);
 }
@@ -95,7 +95,7 @@
   right: -16px;
 }
 
-/* Playhead grip at the head of the line, on the strip above the picture: a
+/* Playhead grip at the head of the line, sticking up past the picture: a
    tab with a pointed foot, like a timeline marker. */
 .comp-line::after {
   content: '';
@@ -151,6 +151,12 @@
 
 .comp-tag--first {
   left: 0.9rem;
+}
+
+/* Lines start --comp-head above the picture; keep their tags on the same row
+   as the first pass's tag. */
+.comp-line .comp-tag {
+  top: calc(var(--comp-head) + 0.9rem);
 }
 
 .is-narrow .comp-tag,
