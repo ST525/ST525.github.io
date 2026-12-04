@@ -108,7 +108,9 @@ function setup(root) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, w, h);
     const n = frames();
-    const pad = 9;
+    // The range thumb's centre travels from half its width to width minus half,
+    // so the ticks must sit on the same span for clicks to land on frames.
+    const pad = (parseFloat(getComputedStyle(ruler.parentElement).getPropertyValue('--comp-thumb')) || 10) / 2;
     const span = w - pad * 2;
     const minor = n / span > 0.5 ? Math.ceil(n / span * 2) : 1;
     g.fillStyle = 'rgba(255, 255, 255, 0.55)';

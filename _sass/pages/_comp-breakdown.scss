@@ -160,6 +160,7 @@
 
 /* Tick ruler with the red frame marker riding over it. */
 .comp-timeline {
+  --comp-thumb: 10px; /* marker width; the ruler insets its ticks by half of it */
   position: relative;
   height: 28px;
 }
@@ -196,7 +197,7 @@
 
 .comp-scrub::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 10px;
+  width: var(--comp-thumb);
   height: 20px;
   margin-top: 0;
   border: none;
@@ -206,7 +207,7 @@
 }
 
 .comp-scrub::-moz-range-thumb {
-  width: 10px;
+  width: var(--comp-thumb);
   height: 20px;
   border: none;
   border-radius: 0;
