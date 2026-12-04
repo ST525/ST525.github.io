@@ -7,15 +7,24 @@ export function initCompBreakdown() {
   shots.forEach(setup);
   document.querySelectorAll('[data-comp-stage]').forEach(setupSwitcher);
 
-  // Space plays and pauses the shot on show from anywhere on the page (so it
-  // works on arrival, before anything has been clicked) instead of scrolling.
+  // Keys work from anywhere on the page (so they work on arrival, before
+  // anything has been clicked) instead of scrolling it: space plays/pauses
+  // the shot on show, left/right step it a frame, up/down pick the shot.
   document.addEventListener('keydown', function (e) {
-    if (e.key !== ' ' || e.defaultPrevented) return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const t = e.target;
-    if (t && (t.closest('button, input, select, textarea, a, [contenteditable]'))) return;
+    if (t && t.closest('input, select, textarea, [contenteditable]')) return;
     const shot = Array.from(shots).find(function (el) { return !el.hidden && el.compToggle; });
     if (!shot) return;
-    shot.compToggle();
+    const stage = shot.closest('[data-comp-stage]');
+    if (e.key === ' ') {
+      if (t && t.closest('button, a')) return;
+      shot.compToggle();
+    } else if (e.key === 'ArrowLeft' && !e.shiftKey) shot.compStep(-1);
+    else if (e.key === 'ArrowRight' && !e.shiftKey) shot.compStep(1);
+    else if (e.key === 'ArrowUp' && stage && stage.compSelect) stage.compSelect(-1);
+    else if (e.key === 'ArrowDown' && stage && stage.compSelect) stage.compSelect(1);
+    else return;
     e.preventDefault();
   });
 }
@@ -25,7 +34,9 @@ function setupSwitcher(stage) {
   const shots = Array.from(stage.querySelectorAll('[data-comp-breakdown]'));
   const items = Array.from(stage.querySelectorAll('[data-comp-select]'));
   if (shots.length < 2) return;
+  let current = Math.max(0, shots.findIndex(function (s) { return !s.hidden; }));
   function select(k, byPointer) {
+    current = k;
     shots.forEach(function (shot, i) {
       const on = i === k;
       shot.hidden = !on;
@@ -47,7 +58,11 @@ function setupSwitcher(stage) {
       // On narrow screens the list sits under the player: bring it back.
       shots[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
+    if (items[k]) items[k].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
   }
+  stage.compSelect = function (delta) {
+    select(Math.min(shots.length - 1, Math.max(0, current + delta)), false);
+  };
   items.forEach(function (item) {
     item.addEventListener('click', function (e) { select(Number(item.dataset.compSelect) || 0, e.detail > 0); });
   });
@@ -248,6 +263,7 @@ function setup(root) {
     if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
   }
   root.compToggle = togglePlay;
+  root.compStep = function (dir) { stepFrame(dir); };
 
   video.addEventListener('loadeddata', function () { requestDraw(); syncTime(); drawRuler(); });
   function onMeta() {
@@ -309,8 +325,8 @@ function setup(root) {
   }
   lines.forEach(function (line, i) {
     line.addEventListener('keydown', function (e) {
-      const left = e.key === 'ArrowDown' || (e.shiftKey && e.key === 'ArrowLeft');
-      const right = e.key === 'ArrowUp' || (e.shiftKey && e.key === 'ArrowRight');
+      const left = e.shiftKey && e.key === 'ArrowLeft';
+      const right = e.shiftKey && e.key === 'ArrowRight';
       if (left) setLine(i, pos[i] - 0.02);
       else if (right) setLine(i, pos[i] + 0.02);
       else if (e.key === 'Home') setLine(i, 0);
