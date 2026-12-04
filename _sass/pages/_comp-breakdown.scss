@@ -13,7 +13,8 @@
 }
 
 .comp-player {
-  width: min(100%, calc((100vh - var(--header-h) - 200px) * 16 / 9));
+  /* Never narrower than 480px (or the page), however short the window. */
+  width: min(100%, max(480px, calc((100vh - var(--header-h) - 200px) * 16 / 9)));
   margin: 0 auto;
   background: #161616;
 }
