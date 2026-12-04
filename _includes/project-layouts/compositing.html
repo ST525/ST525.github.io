@@ -40,12 +40,17 @@
   {% endfor %}
   </div>
   <aside class="comp-list" aria-label="Shots">
-    {% for shot in include.section.breakdowns %}
-    <button type="button" class="comp-list-item{% if forloop.first %} is-active{% endif %}" data-comp-select="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
-      <img src="{{ shot.poster }}" alt="" loading="lazy" decoding="async">
-      <span>{{ shot.title }}</span>
+    <div class="comp-list-scroll" data-comp-list>
+      {% for shot in include.section.breakdowns %}
+      <button type="button" class="comp-list-item{% if forloop.first %} is-active{% endif %}" data-comp-select="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+        <img src="{{ shot.poster }}" alt="" loading="lazy" decoding="async">
+        <span>{{ shot.title }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <button type="button" class="comp-list-more" data-comp-more aria-label="More shots">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
-    {% endfor %}
   </aside>
   </div>
   </div>

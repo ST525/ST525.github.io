@@ -86,6 +86,54 @@ sections:
     rows: 1
     stages:
     - label: Final
+  - title: Drain Water
+    meta: Placeholder
+    src: /assets/video/pond_effects.mp4
+    poster: /assets/video/posters/pond_effects.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: Flag in the Wind
+    meta: Placeholder
+    src: /assets/video/flag_effects.mp4
+    poster: /assets/video/posters/flag_effects.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: Into the Cave
+    meta: Placeholder
+    src: /assets/video/cave_character.mp4
+    poster: /assets/video/posters/cave_character.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: The Reveal
+    meta: Placeholder
+    src: /assets/video/reveal_character.mp4
+    poster: /assets/video/posters/reveal_character.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: Hang
+    meta: Placeholder
+    src: /assets/video/hang_mm.mp4
+    poster: /assets/video/posters/hang_mm.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
+  - title: House
+    meta: Placeholder
+    src: /assets/video/house_mm.mp4
+    poster: /assets/video/posters/house_mm.jpg
+    cols: 1
+    rows: 1
+    stages:
+    - label: Final
 - id: '03'
   slug: character
   url: /projects/character/

@@ -49,6 +49,21 @@ function setupSwitcher(stage) {
   items.forEach(function (item) {
     item.addEventListener('click', function (e) { select(Number(item.dataset.compSelect) || 0, e.detail > 0); });
   });
+
+  // Down arrow under the list: scroll on by a page; gone once the end shows.
+  const list = stage.querySelector('[data-comp-list]');
+  const more = stage.querySelector('[data-comp-more]');
+  if (list && more) {
+    function updateMore() {
+      more.hidden = list.scrollTop + list.clientHeight >= list.scrollHeight - 2;
+    }
+    more.addEventListener('click', function () {
+      list.scrollBy({ top: list.clientHeight * 0.8, behavior: 'smooth' });
+    });
+    list.addEventListener('scroll', updateMore);
+    window.addEventListener('resize', updateMore);
+    updateMore();
+  }
 }
 
 function setup(root) {
