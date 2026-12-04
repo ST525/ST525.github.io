@@ -235,7 +235,9 @@ function setup(root) {
   function stepFrame(dir) {
     userPaused = true;
     video.pause();
-    seekFrame(frameAt(video.currentTime) + dir);
+    const f = frameAt(video.currentTime);
+    const n = Math.min(frames() - 1, Math.max(0, f + dir));
+    if (n !== f) seekFrame(n);
   }
   lines.forEach(function (line, i) {
     line.addEventListener('keydown', function (e) {
