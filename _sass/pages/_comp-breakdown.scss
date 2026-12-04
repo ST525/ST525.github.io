@@ -149,14 +149,10 @@
   user-select: none;
 }
 
-/* Focus ring only when focus arrived from the keyboard; clicking the picture
-   focuses it too (for the keys), and should not draw a ring. */
-.comp-screen:focus-visible:not(.is-pointer) {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-.comp-screen.is-pointer {
+/* The picture takes focus for the keys but never draws a ring: the keys work
+   from anywhere on the page, so the ring only got in the way of the shot. */
+.comp-screen:focus,
+.comp-screen:focus-visible {
   outline: none;
 }
 
