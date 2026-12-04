@@ -91,7 +91,7 @@ function setup(root) {
 
   function syncTime() {
     if (!video.duration) return;
-    if (scrub && !scrubbing) scrub.value = String(Math.min(frames() - 1, Math.floor(video.currentTime * fps + 1e-3)));
+    if (scrub && !scrubbing) scrub.value = String(frameAt(video.currentTime));
     if (timeEl) timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
   }
 
@@ -205,7 +205,7 @@ function setup(root) {
   if (scrub) {
     scrub.addEventListener('pointerdown', function () { scrubbing = true; });
     scrub.addEventListener('input', function () {
-      if (video.duration) video.currentTime = Math.min(video.duration, (Number(scrub.value) + 0.01) / fps);
+      if (video.duration) seekFrame(Number(scrub.value));
       if (timeEl) timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
     });
     scrub.addEventListener('change', function () { scrubbing = false; });
@@ -224,13 +224,18 @@ function setup(root) {
   // Keyboard, anywhere on the player: left/right step one frame (pausing),
   // space or k plays and pauses. A focused line nudges with up/down (or
   // shift+left/right) and jumps to an edge with Home/End.
+  // Seeks land on the middle of a frame, so a browser rounding currentTime a
+  // little either way still reads back as the same frame.
+  function frameAt(t) {
+    return Math.min(frames() - 1, Math.max(0, Math.floor(t * fps + 1e-3)));
+  }
+  function seekFrame(f) {
+    video.currentTime = (Math.min(frames() - 1, Math.max(0, f)) + 0.5) / fps;
+  }
   function stepFrame(dir) {
     userPaused = true;
     video.pause();
-    const dur = video.duration || 0;
-    let t = video.currentTime + dir / fps;
-    if (dur) t = Math.min(dur - 0.5 / fps, t);
-    video.currentTime = Math.max(0, t);
+    seekFrame(frameAt(video.currentTime) + dir);
   }
   lines.forEach(function (line, i) {
     line.addEventListener('keydown', function (e) {
