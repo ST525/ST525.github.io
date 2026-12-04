@@ -364,6 +364,7 @@ function setup(root) {
   screen.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 3) drag.moved = true;
     if (!pos.length) return;
     if (drag.index < 0) {
       if (Math.abs(dx) < 3) return;
