@@ -9,7 +9,7 @@
 .comp-theatre {
   --comp-head: 14px;
   padding-top: var(--comp-head);
-  background: #0e0e0e;
+  background: var(--bg);
 }
 
 .comp-theatre-inner {
@@ -28,7 +28,7 @@
 }
 
 .comp-player {
-  background: #161616;
+  background: var(--bg);
 }
 
 /* Side list of shots to switch between. The scroll area is absolutely
@@ -63,18 +63,18 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  background: linear-gradient(to bottom, rgba(14, 14, 14, 0), #0e0e0e 45%);
-  color: rgba(255, 255, 255, 0.7);
+  background: linear-gradient(to bottom, transparent, var(--bg) 45%);
+  color: var(--muted);
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .comp-list-more:hover {
-  color: #fff;
+  color: var(--text);
 }
 
 .comp-list-more:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--text);
   outline-offset: -2px;
 }
 
@@ -92,8 +92,8 @@
   width: 100%;
   padding: 0;
   border: 2px solid transparent;
-  background: #161616;
-  color: rgba(255, 255, 255, 0.7);
+  background: var(--surface-2);
+  color: var(--muted);
   text-align: left;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
@@ -119,7 +119,7 @@
 
 .comp-list-item:hover,
 .comp-list-item.is-active {
-  color: #fff;
+  color: var(--text);
 }
 
 .comp-list-item:hover img,
@@ -132,7 +132,7 @@
 }
 
 .comp-list-item:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
@@ -272,8 +272,8 @@
 
 .comp-bar {
   padding: 0.35rem 0.6rem 0.5rem;
-  background: #161616;
-  color: #fff;
+  background: var(--bg);
+  color: var(--text);
 }
 
 /* Tick ruler with the red frame marker riding over it. */
@@ -289,6 +289,7 @@
   width: 100%;
   height: 100%;
   display: block;
+  color: var(--muted);
 }
 
 .comp-scrub {
@@ -358,17 +359,17 @@
   height: 32px;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .comp-ctl:hover {
-  color: #fff;
+  color: var(--text);
 }
 
 .comp-ctl:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 

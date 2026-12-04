@@ -193,7 +193,7 @@ function setup(root) {
     const pad = (parseFloat(getComputedStyle(ruler.parentElement).getPropertyValue('--comp-thumb')) || 10) / 2;
     const span = w - pad * 2;
     const minor = n / span > 0.5 ? Math.ceil(n / span * 2) : 1;
-    g.fillStyle = 'rgba(255, 255, 255, 0.55)';
+    g.fillStyle = getComputedStyle(ruler).color;
     for (let f = 0; f < n; f += minor) {
       const x = Math.round(pad + (f / (n - 1 || 1)) * span);
       const major = f % fps === 0;
@@ -266,6 +266,8 @@ function setup(root) {
   root.compStep = function (dir) { stepFrame(dir); };
 
   video.addEventListener('loadeddata', function () { requestDraw(); syncTime(); drawRuler(); });
+  // Ticks take the theme's text colour: redraw when the theme flips.
+  new MutationObserver(drawRuler).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   function onMeta() {
     if (scrub) scrub.max = String(frames() - 1);
     drawRuler();
