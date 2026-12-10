@@ -5,6 +5,7 @@ layout: default
 {% if section.hero == false %}
 <div class="project-section-corner">
   <a class="project-section-back" href="/projects/">← All projects</a>
+  <h1 class="hero-title project-section-corner-title">{{ section.title | upcase }}</h1>
 </div>
 {% else %}
 <div class="container hero project-section-hero project-section-hero--{{ section.slug }}">
