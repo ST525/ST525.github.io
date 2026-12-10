@@ -72,4 +72,19 @@
   </div>
   {% endfor %}
   </div>
+
+  <div class="container comp-gallery" role="group" aria-label="All shots">
+    <div class="comp-grid">
+      {% for shot in include.section.breakdowns %}
+      <button type="button" class="card comp-card{% if forloop.first %} is-active{% endif %}" data-comp-select="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+        <img class="card-image" src="{{ shot.poster }}" alt="" loading="lazy" decoding="async">
+        <div class="card-overlay">
+          <span class="card-title">{{ shot.title }}</span>
+          <span class="card-meta">{{ shot.stages.size }} pass{% if shot.stages.size != 1 %}es{% endif %}</span>
+        </div>
+        <div class="card-play">{% include icons/play.svg %}</div>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
 </section>

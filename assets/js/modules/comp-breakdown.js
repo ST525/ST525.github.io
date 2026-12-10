@@ -44,9 +44,11 @@ function setupSwitcher(stage) {
       const info = document.getElementById(shot.dataset.compInfo || '');
       if (info) { info.hidden = !on; info.classList.toggle('is-active', on); }
     });
-    items.forEach(function (item, i) {
-      item.classList.toggle('is-active', i === k);
-      item.setAttribute('aria-pressed', i === k ? 'true' : 'false');
+    // Side list and the gallery grid both carry a button per shot.
+    items.forEach(function (item) {
+      const on = Number(item.dataset.compSelect) === k;
+      item.classList.toggle('is-active', on);
+      item.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     // The newly shown shot had no size while hidden: redo its ruler and tags.
     window.dispatchEvent(new Event('resize'));
@@ -55,10 +57,16 @@ function setupSwitcher(stage) {
     if (screen) {
       screen.classList.toggle('is-pointer', !!byPointer);
       screen.focus({ preventScroll: true });
-      // On narrow screens the list sits under the player: bring it back.
-      shots[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
-    if (items[k]) items[k].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    const listItem = stage.querySelector('[data-comp-list] [data-comp-select="' + k + '"]');
+    if (listItem) listItem.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+
+    // Picked from the gallery below (or the list under the player on narrow
+    // screens): bring the whole player back into view. Last, so this window
+    // scroll is not cancelled by the list item's own scrollIntoView.
+    const theatre = stage.querySelector('.comp-theatre') || shots[k];
+    const r = theatre.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) theatre.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
   stage.compSelect = function (delta) {
     select(Math.min(shots.length - 1, Math.max(0, current + delta)), false);
