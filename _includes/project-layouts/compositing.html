@@ -62,7 +62,6 @@
     <h2 class="comp-title">{{ shot.title }}</h2>
   </div>
 
-  <p class="comp-hint">Drag the lines across the shot like curtains: each one pulls the next pass over the one before. Pick a pass below to see it on its own.</p>
   <ol class="comp-passes" role="group" aria-label="Passes">
     {% for stage in shot.stages %}
     <li><button type="button" class="comp-pass" data-comp-pass><span class="comp-pass-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ stage.label }}</button></li>
