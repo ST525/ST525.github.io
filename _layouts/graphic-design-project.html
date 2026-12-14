@@ -4,7 +4,7 @@ layout: default
 {% assign section = site.data.projects.sections | where: "slug", "graphic-design" | first %}
 {% assign project = section.projects | where: "slug", page.project | first %}
 {% if project.book %}
-<div class="container hero project-section-hero project-section-hero--book">
+<div class="project-section-corner">
   <a class="project-section-back" href="{{ section.url }}">← Graphic Design</a>
 </div>
 {% else %}
