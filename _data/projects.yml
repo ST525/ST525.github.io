@@ -644,11 +644,6 @@ sections:
     title: Space Traveller
     tags: Poster · Personal branding
     pieces:
-      - label: Poster
-        src: /assets/images/graphic-design/space-traveller.jpg
-        thumb: /assets/images/graphic-design/thumbs/space-traveller.jpg
-        width: 720
-        height: 900
       - label: Animated poster
         src: /assets/video/space-traveller-glitch.mp4
         video: /assets/video/space-traveller-glitch-thumb.mp4
