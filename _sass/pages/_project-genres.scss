@@ -461,7 +461,8 @@
 .gd-main--1 .gd-piece { grid-column: 1 / -1; }
 .gd-main--1 .gd-mat { aspect-ratio: 4 / 3; }
 .gd-main--3 .gd-piece { grid-column: span 4; }
-.gd-main--4 .gd-piece { grid-column: span 3; }
+.gd-main--4 .gd-piece,
+.gd-main--7 .gd-piece { grid-column: span 3; }
 .gd-main--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .gd-main--5 .gd-piece { grid-column: span 1; }
 .gd-piece--land .gd-mat { aspect-ratio: 3 / 2; }
@@ -605,7 +606,7 @@
 @media (max-width: 768px) {
   .gd-feature { grid-template-columns: minmax(0, 1fr); }
   .gd-feature:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
-  .gd-main--3 .gd-piece, .gd-main--4 .gd-piece { grid-column: span 6; }
+  .gd-main--3 .gd-piece, .gd-main--4 .gd-piece, .gd-main--7 .gd-piece { grid-column: span 6; }
   .gd-main--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gd-piece--land { grid-column: 1 / -1; }
   .gd-feature:nth-child(even) .gd-info { order: 0; }

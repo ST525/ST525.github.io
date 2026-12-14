@@ -483,15 +483,6 @@ sections:
         thumb: /assets/images/graphic-design/thumbs/elements-wind.jpg
         width: 636
         height: 900
-  - slug: focus
-    title: Focus
-    tags: Isometric illustration
-    pieces:
-      - label: "Focus"
-        src: /assets/images/graphic-design/focus.jpg
-        thumb: /assets/images/graphic-design/thumbs/focus.jpg
-        width: 900
-        height: 900
   - slug: optical-illusion
     title: Optical Illusion
     tags: Poster series
@@ -591,16 +582,6 @@ sections:
             width: 900
             height: 630
             size: land
-  - slug: 2021
-    title: 2021
-    year: 2021
-    tags: Poster
-    pieces:
-      - label: "Poster"
-        src: /assets/images/graphic-design/2021.jpg
-        thumb: /assets/images/graphic-design/thumbs/2021.jpg
-        width: 900
-        height: 900
   - slug: helmet
     title: Helmet
     tags: Logo · Icon design
@@ -650,15 +631,6 @@ sections:
         thumb: /assets/images/graphic-design/thumbs/space-traveller.jpg
         width: 720
         height: 900
-  - slug: card-set
-    title: Card Set
-    tags: Playing cards · Neon
-    pieces:
-      - label: Card set
-        src: /assets/images/graphic-design/card-set.jpg
-        thumb: /assets/images/graphic-design/thumbs/card-set.jpg
-        width: 900
-        height: 827
   - slug: animal
     title: Animal
     tags: Poster series
@@ -677,6 +649,45 @@ sections:
         src: /assets/images/graphic-design/animal-butterfly.jpg
         thumb: /assets/images/graphic-design/thumbs/animal-butterfly.jpg
         width: 600
+        height: 900
+  - slug: random-works
+    title: Random Works
+    tags: Posters · Cards · Isometric illustration
+    pieces:
+      - label: Card set
+        src: /assets/images/graphic-design/card-set.jpg
+        thumb: /assets/images/graphic-design/thumbs/card-set.jpg
+        width: 900
+        height: 827
+      - label: "2021"
+        src: /assets/images/graphic-design/2021.jpg
+        thumb: /assets/images/graphic-design/thumbs/2021.jpg
+        width: 900
+        height: 900
+      - label: Focus
+        src: /assets/images/graphic-design/focus.jpg
+        thumb: /assets/images/graphic-design/thumbs/focus.jpg
+        width: 900
+        height: 900
+      - label: No Life Supremacy
+        src: /assets/images/graphic-design/no-life-supremacy.jpg
+        thumb: /assets/images/graphic-design/thumbs/no-life-supremacy.jpg
+        width: 636
+        height: 900
+      - label: Space Wolf on the Run
+        src: /assets/images/graphic-design/space-wolf.jpg
+        thumb: /assets/images/graphic-design/thumbs/space-wolf.jpg
+        width: 596
+        height: 900
+      - label: Let the Negotiation Begin
+        src: /assets/images/graphic-design/negotiation.jpg
+        thumb: /assets/images/graphic-design/thumbs/negotiation.jpg
+        width: 636
+        height: 900
+      - label: Shoe
+        src: /assets/images/graphic-design/shoe.jpg
+        thumb: /assets/images/graphic-design/thumbs/shoe.jpg
+        width: 636
         height: 900
 - id: '06'
   slug: painting
