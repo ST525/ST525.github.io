@@ -115,7 +115,6 @@ function setup(root) {
   const timeEl = root.querySelector('[data-comp-time]');
   const stepBtns = Array.from(root.querySelectorAll('[data-comp-step]'));
   const ruler = root.querySelector('[data-comp-ruler]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // pos[i] is where line i sits (0..1); pass i shows left of it, pass i+1 right.
   const pos = lines.map(function (_, i) { return (i + 1) / count; });
@@ -123,8 +122,9 @@ function setup(root) {
   let tileH = 0;
   let raf = 0;
   let scrubbing = false;
-  let userPaused = reducedMotion;
-  if (reducedMotion) video.preload = 'auto';
+  // The clip is silent and the page is about the breakdown itself, so it
+  // plays even when the system asks for reduced motion.
+  let userPaused = false;
 
   function tile(i) {
     return { x: (i % cols) * tileW, y: Math.floor(i / cols) * tileH };
@@ -209,8 +209,8 @@ function setup(root) {
     }
   }
 
-  // With reduced motion the video never plays, and preload="metadata" alone
-  // gives drawImage() nothing: seeking in place makes the browser decode a frame.
+  // Until the video plays, preload="metadata" alone gives drawImage()
+  // nothing: seeking in place makes the browser decode a frame.
   function ensureFrame() {
     if (video.readyState >= 2 || video.seeking) return;
     if (video.readyState >= 1) video.currentTime = video.currentTime;
