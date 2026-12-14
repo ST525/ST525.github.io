@@ -424,6 +424,12 @@ sections:
             width: 900
             height: 600
             size: land
+          - label: "Wristband"
+            src: /assets/images/graphic-design/sagittarius-wristband.jpg
+            thumb: /assets/images/graphic-design/thumbs/sagittarius-wristband.jpg
+            width: 900
+            height: 721
+            size: land
   - slug: escape-dullness
     title: Escape Dullness
     year: 2021
