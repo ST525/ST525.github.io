@@ -703,7 +703,7 @@ sections:
   description: Traditional oil studies of light, water and landscape.
   preview: 5
   items:
-  - title: Wave
+  - title: Morning Wave
     meta: Oil on canvas
     year: "2016"
     dims: "27 × 41 cm"
@@ -712,7 +712,7 @@ sections:
     type: image
     group: paint
     size: large
-    alt: Wave
+    alt: Morning Wave
   - title: Fall
     meta: Oil on canvas
     year: "2016"
@@ -722,7 +722,7 @@ sections:
     type: image
     group: paint
     alt: Fall
-  - title: Set
+  - title: Flaming Sky in Chile
     meta: Oil on canvas
     year: "2018"
     dims: "31 × 41 cm"
@@ -730,7 +730,7 @@ sections:
     thumb: /assets/images/thumbs/set_paint.jpg
     type: image
     group: paint
-    alt: Set
+    alt: Flaming Sky in Chile
   - title: Sunset
     meta: Oil on canvas
     year: "2014"
@@ -741,7 +741,7 @@ sections:
     group: paint
     size: wide
     alt: Sunset
-  - title: Lake
+  - title: Reflecting Lake
     meta: Oil on canvas
     year: "2015"
     dims: "30 × 40 cm"
@@ -750,7 +750,7 @@ sections:
     type: image
     group: paint
     size: wide
-    alt: Lake
+    alt: Reflecting Lake
   - title: Flower
     meta: Oil on canvas
     year: "2014"
@@ -760,7 +760,7 @@ sections:
     type: image
     group: paint
     alt: Flower
-  - title: Rock
+  - title: Rocky Island
     meta: Oil on canvas
     year: "2016"
     dims: "???"
@@ -768,8 +768,8 @@ sections:
     thumb: /assets/images/thumbs/rock_paint.jpg
     type: image
     group: paint
-    alt: Rock
-  - title: Tree Mountain
+    alt: Rocky Island
+  - title: Trees on Mountain
     meta: Oil on canvas
     year: "2017"
     dims: "???"
@@ -777,4 +777,4 @@ sections:
     thumb: /assets/images/thumbs/tree_mountain_paint.jpg
     type: image
     group: paint
-    alt: Tree Mountain
+    alt: Trees on Mountain
