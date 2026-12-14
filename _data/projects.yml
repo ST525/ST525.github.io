@@ -659,6 +659,7 @@ sections:
   - slug: random-works
     title: Random Works
     tags: Posters · Cards · Isometric illustration
+    gallery: true
     pieces:
       - label: Card set
         src: /assets/images/graphic-design/card-set.jpg
