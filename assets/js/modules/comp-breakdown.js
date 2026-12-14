@@ -262,9 +262,24 @@ function setup(root) {
     if (playBtn) playBtn.setAttribute('aria-label', on ? 'Pause' : 'Play');
   }
 
+  // A browser set to block autoplay rejects play() until the visitor does
+  // something on the page; the first click, key or scroll then starts it.
+  let resumeArmed = false;
+  function armResume() {
+    if (resumeArmed) return;
+    resumeArmed = true;
+    const events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+    function resume() {
+      events.forEach(function (name) { window.removeEventListener(name, resume, true); });
+      resumeArmed = false;
+      if (!userPaused && video.paused) play();
+    }
+    events.forEach(function (name) { window.addEventListener(name, resume, { capture: true, passive: true }); });
+  }
+
   function play() {
     const p = video.play();
-    if (p && p.catch) p.catch(function () { setPlaying(false); });
+    if (p && p.catch) p.catch(function () { setPlaying(false); armResume(); });
   }
 
   function togglePlay() {
