@@ -396,8 +396,8 @@
 }
 
 /* Random Works: a Pinterest-style masonry, five equal columns, every tile at
-   its own natural height with nothing cropped and no captions. A hovered
-   tile grows as a whole over its neighbours (the lightbox shows the name). */
+   its own natural height with nothing cropped, no captions underneath. The
+   tile stays still on hover; its name fades in over the bottom edge. */
 .gd-main.gd-main--gallery {
   display: block;
   columns: 5;
@@ -409,13 +409,12 @@
   display: block;
   margin: 0 0 0.75rem;
   break-inside: avoid;
-  transition: transform 0.5s var(--ease);
 }
 
 .gd-main--gallery .gd-mat {
   display: block;
   aspect-ratio: auto;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .gd-main--gallery .gd-mat img {
@@ -432,13 +431,23 @@
 .gd-main--gallery .gd-piece:hover .gd-mat img,
 .gd-main--gallery .gd-piece:focus-visible .gd-mat img { transform: none; }
 
-.gd-main.gd-main--gallery .gd-piece:hover,
-.gd-main.gd-main--gallery .gd-piece:focus-visible {
+.gd-main--gallery .gd-piece figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 2;
-  transform: scale(1.04);
+  margin: 0;
+  padding: 1.5rem 0.75rem 0.6rem;
+  color: #f4f4f4;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
 
-.gd-main--gallery .gd-piece figcaption { display: none; }
+.gd-main--gallery .gd-piece:hover figcaption,
+.gd-main--gallery .gd-piece:focus-visible figcaption { opacity: 1; }
 
 @media (max-width: 1024px) {
   .gd-main.gd-main--gallery { columns: 3; }
