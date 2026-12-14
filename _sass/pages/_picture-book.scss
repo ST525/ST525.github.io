@@ -400,6 +400,14 @@ $book-serif: Georgia, 'Gelasio', 'Times New Roman', serif;
   transition-duration: var(--cover-ms);
 }
 
+// A closed book cracks its cover a little while the pointer rests on it,
+// a hint that it opens; it settles shut again when the pointer leaves.
+@media (hover: hover) {
+  .book-volume:hover .book-leaf--cover:not(.is-turned):not(.is-moving) {
+    transform: rotateY(-14deg);
+  }
+}
+
 .book-cover-board,
 .book-back {
   position: absolute;

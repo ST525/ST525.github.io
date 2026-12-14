@@ -1,7 +1,7 @@
 <section class="container gd-index">
   {% for project in include.section.projects %}
     {% assign group = 'gd-' | append: project.slug %}
-    <article class="gd-feature{% if project.pieces.size > 2 %} gd-feature--wide{% endif %} reveal">
+    <article class="gd-feature{% if project.pieces.size > 2 %} gd-feature--wide{% endif %}{% if project.gallery %} gd-feature--gallery{% endif %} reveal">
       <div class="gd-info">
         <span class="gd-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
         <h2 class="gd-title">{{ project.title }}</h2>
@@ -10,11 +10,24 @@
           <a class="gd-more" href="{{ include.section.url }}{{ project.slug }}/">{{ project.more }} <span aria-hidden="true">→</span></a>
         {% endif %}
       </div>
-      <div class="gd-main gd-main--{{ project.pieces.size }}">
+      {% if project.book %}
+      <a class="gd-book-link" href="{{ include.section.url }}{{ project.slug }}/" aria-label="Open {{ project.title }}, picture book">
+        <div class="gd-book" aria-hidden="true">
+          <div class="gd-book-back"></div>
+          <div class="gd-book-spine"></div>
+          <div class="gd-book-edge"></div>
+          <div class="gd-book-cover">
+            <img src="{{ project.book.dir }}/thumbs/p-01.jpg" alt="" width="800" height="714" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </a>
+      {% else %}
+      <div class="gd-main gd-main--{{ project.pieces.size }}{% if project.gallery %} gd-main--gallery{% endif %}">
         {% for piece in project.pieces %}
           {% include gd-piece.html piece=piece group=group title=project.title %}
         {% endfor %}
       </div>
+      {% endif %}
     </article>
   {% endfor %}
 </section>

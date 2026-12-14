@@ -295,92 +295,10 @@ sections:
     size: poster
     alt: "Optical Illusion, Poster 4"
   projects:
-  - slug: project-sagittarius
-    title: Project Sagittarius
-    year: 2022
-    tags: Graduation show posters · Merchandise
-    more: See the merchandise
-    pieces:
-      - label: "Poster 1"
-        src: /assets/images/graphic-design/sagittarius-1.jpg
-        thumb: /assets/images/graphic-design/thumbs/sagittarius-1.jpg
-        width: 637
-        height: 900
-      - label: "Poster 2"
-        src: /assets/images/graphic-design/sagittarius-2.jpg
-        thumb: /assets/images/graphic-design/thumbs/sagittarius-2.jpg
-        width: 637
-        height: 900
-      - label: "Poster 3"
-        src: /assets/images/graphic-design/sagittarius-3.jpg
-        thumb: /assets/images/graphic-design/thumbs/sagittarius-3.jpg
-        width: 637
-        height: 900
-      - label: "Poster 4"
-        src: /assets/images/graphic-design/sagittarius-4.jpg
-        thumb: /assets/images/graphic-design/thumbs/sagittarius-4.jpg
-        width: 637
-        height: 900
-      - label: "Poster 5"
-        src: /assets/images/graphic-design/sagittarius-5.jpg
-        thumb: /assets/images/graphic-design/thumbs/sagittarius-5.jpg
-        width: 636
-        height: 900
-    details:
-      - heading: Merchandise
-        kind: spread
-        items:
-          - label: "T-shirt"
-            src: /assets/images/graphic-design/sagittarius-tshirt.jpg
-            thumb: /assets/images/graphic-design/thumbs/sagittarius-tshirt.jpg
-            width: 900
-            height: 350
-            size: land
-          - label: "Tote bag"
-            src: /assets/images/graphic-design/sagittarius-tote.jpg
-            thumb: /assets/images/graphic-design/thumbs/sagittarius-tote.jpg
-            width: 900
-            height: 600
-            size: land
-  - slug: escape-dullness
-    title: Escape Dullness
-    year: 2021
-    tags: Poster · Isometric illustration
-    more: See the process
-    pieces:
-      - label: "Poster"
-        src: /assets/images/graphic-design/escape-dullness.jpg
-        thumb: /assets/images/graphic-design/thumbs/escape-dullness.jpg
-        width: 661
-        height: 900
-    details:
-      - heading: Process
-        kind: process
-        items:
-          - label: "Sketch"
-            src: /assets/images/graphic-design/city-sketch.jpg
-            thumb: /assets/images/graphic-design/thumbs/city-sketch.jpg
-            width: 632
-            height: 900
-          - label: "Draft 1"
-            src: /assets/images/graphic-design/city-03.jpg
-            thumb: /assets/images/graphic-design/thumbs/city-03.jpg
-            width: 898
-            height: 646
-          - label: "Draft 2"
-            src: /assets/images/graphic-design/city-04.jpg
-            thumb: /assets/images/graphic-design/thumbs/city-04.jpg
-            width: 898
-            height: 646
-          - label: "Final render"
-            src: /assets/images/graphic-design/city-05.jpg
-            thumb: /assets/images/graphic-design/thumbs/city-05.jpg
-            width: 900
-            height: 797
   - slug: finding-colors
     title: Finding Colors
-    tags: Picture book
-    more: Flip through the book
+    tags: Picture book · 53 pages · Click to open
+    more: Open the book and flip through the pages
     pieces:
       - label: "Cover"
         src: /assets/images/picture-book/finding-colors/p-01.jpg
@@ -459,6 +377,94 @@ sections:
             width: 1400
             height: 298
             size: banner
+  - slug: project-sagittarius
+    title: Project Sagittarius
+    year: 2022
+    tags: Graduation show posters · Merchandise
+    more: See the merchandise
+    pieces:
+      - label: "Poster 1"
+        src: /assets/images/graphic-design/sagittarius-1.jpg
+        thumb: /assets/images/graphic-design/thumbs/sagittarius-1.jpg
+        width: 637
+        height: 900
+      - label: "Poster 2"
+        src: /assets/images/graphic-design/sagittarius-2.jpg
+        thumb: /assets/images/graphic-design/thumbs/sagittarius-2.jpg
+        width: 637
+        height: 900
+      - label: "Poster 3"
+        src: /assets/images/graphic-design/sagittarius-3.jpg
+        thumb: /assets/images/graphic-design/thumbs/sagittarius-3.jpg
+        width: 637
+        height: 900
+      - label: "Poster 4"
+        src: /assets/images/graphic-design/sagittarius-4.jpg
+        thumb: /assets/images/graphic-design/thumbs/sagittarius-4.jpg
+        width: 637
+        height: 900
+      - label: "Poster 5"
+        src: /assets/images/graphic-design/sagittarius-5.jpg
+        thumb: /assets/images/graphic-design/thumbs/sagittarius-5.jpg
+        width: 636
+        height: 900
+    details:
+      - heading: Merchandise
+        kind: spread
+        items:
+          - label: "T-shirt"
+            src: /assets/images/graphic-design/sagittarius-tshirt.jpg
+            thumb: /assets/images/graphic-design/thumbs/sagittarius-tshirt.jpg
+            width: 900
+            height: 350
+            size: land
+          - label: "Tote bag"
+            src: /assets/images/graphic-design/sagittarius-tote.jpg
+            thumb: /assets/images/graphic-design/thumbs/sagittarius-tote.jpg
+            width: 900
+            height: 600
+            size: land
+          - label: "Wristband"
+            src: /assets/images/graphic-design/sagittarius-wristband.jpg
+            thumb: /assets/images/graphic-design/thumbs/sagittarius-wristband.jpg
+            width: 900
+            height: 721
+            size: land
+  - slug: escape-dullness
+    title: Escape Dullness
+    year: 2021
+    tags: Poster · Isometric illustration
+    more: See the process
+    pieces:
+      - label: "Poster"
+        src: /assets/images/graphic-design/escape-dullness.jpg
+        thumb: /assets/images/graphic-design/thumbs/escape-dullness.jpg
+        width: 661
+        height: 900
+    details:
+      - heading: Process
+        kind: process
+        items:
+          - label: "Sketch"
+            src: /assets/images/graphic-design/city-sketch.jpg
+            thumb: /assets/images/graphic-design/thumbs/city-sketch.jpg
+            width: 632
+            height: 900
+          - label: "Draft 1"
+            src: /assets/images/graphic-design/city-03.jpg
+            thumb: /assets/images/graphic-design/thumbs/city-03.jpg
+            width: 898
+            height: 646
+          - label: "Draft 2"
+            src: /assets/images/graphic-design/city-04.jpg
+            thumb: /assets/images/graphic-design/thumbs/city-04.jpg
+            width: 898
+            height: 646
+          - label: "Final render"
+            src: /assets/images/graphic-design/city-05.jpg
+            thumb: /assets/images/graphic-design/thumbs/city-05.jpg
+            width: 900
+            height: 797
   - slug: elements
     title: Elements
     tags: Poster series
@@ -482,15 +488,6 @@ sections:
         src: /assets/images/graphic-design/elements-wind.jpg
         thumb: /assets/images/graphic-design/thumbs/elements-wind.jpg
         width: 636
-        height: 900
-  - slug: focus
-    title: Focus
-    tags: Isometric illustration
-    pieces:
-      - label: "Focus"
-        src: /assets/images/graphic-design/focus.jpg
-        thumb: /assets/images/graphic-design/thumbs/focus.jpg
-        width: 900
         height: 900
   - slug: optical-illusion
     title: Optical Illusion
@@ -591,16 +588,6 @@ sections:
             width: 900
             height: 630
             size: land
-  - slug: 2021
-    title: 2021
-    year: 2021
-    tags: Poster
-    pieces:
-      - label: "Poster"
-        src: /assets/images/graphic-design/2021.jpg
-        thumb: /assets/images/graphic-design/thumbs/2021.jpg
-        width: 900
-        height: 900
   - slug: helmet
     title: Helmet
     tags: Logo · Icon design
@@ -640,6 +627,75 @@ sections:
             thumb: /assets/images/graphic-design/thumbs/helmet-final.jpg
             width: 900
             height: 895
+  - slug: space-traveller
+    title: Space Traveller
+    tags: Poster · Personal branding
+    pieces:
+      - label: Animated poster
+        src: /assets/video/space-traveller-glitch.mp4
+        video: /assets/video/space-traveller-glitch-thumb.mp4
+        thumb: /assets/images/graphic-design/thumbs/space-traveller.jpg
+        width: 720
+        height: 900
+  - slug: animal
+    title: Animal
+    tags: Poster series
+    pieces:
+      - label: Wolf
+        src: /assets/images/graphic-design/animal-wolf.jpg
+        thumb: /assets/images/graphic-design/thumbs/animal-wolf.jpg
+        width: 600
+        height: 900
+      - label: Bat
+        src: /assets/images/graphic-design/animal-bat.jpg
+        thumb: /assets/images/graphic-design/thumbs/animal-bat.jpg
+        width: 600
+        height: 900
+      - label: Butterfly
+        src: /assets/images/graphic-design/animal-butterfly.jpg
+        thumb: /assets/images/graphic-design/thumbs/animal-butterfly.jpg
+        width: 600
+        height: 900
+  - slug: random-works
+    title: Random Works
+    tags: Posters · Cards · Isometric illustration
+    gallery: true
+    pieces:
+      - label: Card set
+        src: /assets/images/graphic-design/card-set.jpg
+        thumb: /assets/images/graphic-design/thumbs/card-set.jpg
+        width: 900
+        height: 827
+      - label: "2021"
+        src: /assets/images/graphic-design/2021.jpg
+        thumb: /assets/images/graphic-design/thumbs/2021.jpg
+        width: 900
+        height: 900
+      - label: Focus
+        src: /assets/images/graphic-design/focus.jpg
+        thumb: /assets/images/graphic-design/thumbs/focus.jpg
+        width: 900
+        height: 900
+      - label: No Life Supremacy
+        src: /assets/images/graphic-design/no-life-supremacy.jpg
+        thumb: /assets/images/graphic-design/thumbs/no-life-supremacy.jpg
+        width: 636
+        height: 900
+      - label: Space Wolf on the Run
+        src: /assets/images/graphic-design/space-wolf.jpg
+        thumb: /assets/images/graphic-design/thumbs/space-wolf.jpg
+        width: 596
+        height: 900
+      - label: Let the Negotiation Begin
+        src: /assets/images/graphic-design/negotiation.jpg
+        thumb: /assets/images/graphic-design/thumbs/negotiation.jpg
+        width: 636
+        height: 900
+      - label: Shoe
+        src: /assets/images/graphic-design/shoe.jpg
+        thumb: /assets/images/graphic-design/thumbs/shoe.jpg
+        width: 636
+        height: 900
 - id: '06'
   slug: painting
   url: /projects/painting/

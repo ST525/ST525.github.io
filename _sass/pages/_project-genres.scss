@@ -303,6 +303,161 @@
 .gd-feature.gd-feature--wide { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .gd-feature.gd-feature--wide .gd-info { order: 0; }
 
+/* Picture book on the index: a closed 3D volume that links to the reader.
+   Hover tilts it and lifts the cover a little; it only opens on its own page. */
+.gd-book-link {
+  --depth: 28px;
+  --board: #17171e;
+  --board-side: #101016;
+  display: block;
+  width: min(100%, 520px);
+  justify-self: center;
+  padding: 1.5rem 2.5rem 1.5rem 1rem;
+  perspective: 1600px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.gd-book {
+  position: relative;
+  aspect-ratio: 800 / 714;
+  transform-style: preserve-3d;
+  transform: rotateY(-22deg) rotateX(3deg);
+  transition: transform 0.7s var(--ease);
+}
+
+.gd-book-link:hover .gd-book,
+.gd-book-link:focus-visible .gd-book {
+  transform: rotateY(-30deg) rotateX(3deg) translateY(-6px);
+}
+
+.gd-book-back,
+.gd-book-cover {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 8px 8px 2px;
+  background: var(--board);
+}
+
+.gd-book-back {
+  transform: translateZ(calc(var(--depth) / -2));
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.7);
+}
+
+.gd-book-spine,
+.gd-book-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--depth);
+}
+
+.gd-book-spine {
+  left: 0;
+  transform-origin: left center;
+  transform: translateZ(calc(var(--depth) / -2)) rotateY(-90deg);
+  background: var(--board-side);
+  border-radius: 2px 0 0 2px;
+}
+
+.gd-book-edge {
+  top: 4px;
+  bottom: 4px;
+  right: 3px;
+  transform-origin: right center;
+  transform: translateZ(calc(var(--depth) / -2)) rotateY(90deg);
+  background: repeating-linear-gradient(to right, #f3efe6 0 2px, #d8d2c4 2px 3px);
+}
+
+.gd-book-cover {
+  overflow: hidden;
+  transform-origin: left center;
+  transform: translateZ(calc(var(--depth) / 2));
+  transition: transform 0.7s var(--ease);
+  box-shadow: inset 6px 0 10px -8px rgba(0, 0, 0, 0.8), 0 12px 28px -14px var(--shadow);
+  backface-visibility: hidden;
+}
+
+.gd-book-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gd-book-link:hover .gd-book-cover,
+.gd-book-link:focus-visible .gd-book-cover {
+  transform: translateZ(calc(var(--depth) / 2)) rotateY(-24deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-book,
+  .gd-book-cover { transition: none; }
+}
+
+/* Random Works: a Pinterest-style masonry, five equal columns, every tile at
+   its own natural height with nothing cropped, no captions underneath. The
+   tile stays still on hover; its name fades in over the bottom edge. */
+.gd-main.gd-main--gallery {
+  display: block;
+  columns: 5;
+  column-gap: 0.75rem;
+}
+
+.gd-main.gd-main--gallery .gd-piece {
+  position: relative;
+  display: block;
+  margin: 0 0 0.75rem;
+  break-inside: avoid;
+}
+
+.gd-main--gallery .gd-mat {
+  display: block;
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+
+.gd-main--gallery .gd-mat img {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  box-shadow: none;
+}
+
+.gd-main--gallery .gd-piece:hover .gd-mat img,
+.gd-main--gallery .gd-piece:focus-visible .gd-mat img { transform: none; }
+
+.gd-main--gallery .gd-piece figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 1.5rem 0.75rem 0.6rem;
+  color: #f4f4f4;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.gd-main--gallery .gd-piece:hover figcaption,
+.gd-main--gallery .gd-piece:focus-visible figcaption { opacity: 1; }
+
+@media (max-width: 1024px) {
+  .gd-main.gd-main--gallery { columns: 3; }
+}
+
+@media (max-width: 768px) {
+  .gd-main.gd-main--gallery { columns: 2; column-gap: 0.5rem; }
+  .gd-main.gd-main--gallery .gd-piece { margin-bottom: 0.5rem; }
+}
+
 .gd-info {
   padding-top: 1rem;
   border-top: 1px solid var(--border-strong);
@@ -369,7 +524,8 @@
 .gd-main--1 .gd-piece { grid-column: 1 / -1; }
 .gd-main--1 .gd-mat { aspect-ratio: 4 / 3; }
 .gd-main--3 .gd-piece { grid-column: span 4; }
-.gd-main--4 .gd-piece { grid-column: span 3; }
+.gd-main--4 .gd-piece,
+.gd-main--7 .gd-piece { grid-column: span 3; }
 .gd-main--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .gd-main--5 .gd-piece { grid-column: span 1; }
 .gd-piece--land .gd-mat { aspect-ratio: 3 / 2; }
@@ -388,7 +544,8 @@
   overflow: visible;
 }
 
-.gd-mat img {
+.gd-mat img,
+.gd-mat video {
   display: block;
   max-width: 100%;
   max-height: 100%;
@@ -405,7 +562,8 @@
   position: relative;
 }
 
-.gd-mat img {
+.gd-mat img,
+.gd-mat video {
   position: absolute;
   inset: 0;
   margin: auto;
@@ -419,7 +577,9 @@
 }
 
 .gd-piece:hover .gd-mat img,
+.gd-piece:hover .gd-mat video,
 .gd-piece:focus-visible .gd-mat img,
+.gd-piece:focus-visible .gd-mat video,
 .gd-step:hover .gd-mat img,
 .gd-step:focus-visible .gd-mat img {
   z-index: 1;
@@ -509,7 +669,7 @@
 @media (max-width: 768px) {
   .gd-feature { grid-template-columns: minmax(0, 1fr); }
   .gd-feature:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
-  .gd-main--3 .gd-piece, .gd-main--4 .gd-piece { grid-column: span 6; }
+  .gd-main--3 .gd-piece, .gd-main--4 .gd-piece, .gd-main--7 .gd-piece { grid-column: span 6; }
   .gd-main--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gd-piece--land { grid-column: 1 / -1; }
   .gd-feature:nth-child(even) .gd-info { order: 0; }
