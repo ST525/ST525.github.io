@@ -125,6 +125,7 @@ function setup(root) {
   // The clip is silent and the page is about the breakdown itself, so it
   // plays even when the system asks for reduced motion.
   let userPaused = false;
+  let inView = true;
 
   function tile(i) {
     return { x: (i % cols) * tileW, y: Math.floor(i / cols) * tileH };
@@ -263,18 +264,21 @@ function setup(root) {
   }
 
   // A browser set to block autoplay rejects play() until the visitor does
-  // something on the page; the first click, key or scroll then starts it.
+  // something on the page. The retry waits for the release of the first
+  // click, key or tap (the moment the browser counts as activation) and
+  // runs after the page's own handlers, so a Space press or a click on the
+  // shot toggles play just once; it only starts a shot that is on screen.
   let resumeArmed = false;
   function armResume() {
     if (resumeArmed) return;
     resumeArmed = true;
-    const events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+    const events = ['pointerup', 'keyup', 'touchend'];
     function resume() {
-      events.forEach(function (name) { window.removeEventListener(name, resume, true); });
+      events.forEach(function (name) { window.removeEventListener(name, resume); });
       resumeArmed = false;
-      if (!userPaused && video.paused) play();
+      if (!userPaused && inView && video.paused) play();
     }
-    events.forEach(function (name) { window.addEventListener(name, resume, { capture: true, passive: true }); });
+    events.forEach(function (name) { window.addEventListener(name, resume, { passive: true }); });
   }
 
   function play() {
@@ -429,7 +433,8 @@ function setup(root) {
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+        inView = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+        if (inView) {
           if (!userPaused && video.paused) play();
         } else if (!video.paused) {
           video.pause();
