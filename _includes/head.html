@@ -25,6 +25,7 @@
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 {%- assign share_image = page.image -%}
+{%- if page.image -%}{%- assign share_alt = page.image_alt | default: page.title -%}{%- endif -%}
 {%- if page.film -%}
   {%- assign share_film = site.data.films.films | where: "slug", page.film | first -%}
   {%- assign share_image = share_image | default: share_film.poster.src | default: share_film.stills.first.src -%}
