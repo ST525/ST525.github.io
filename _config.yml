@@ -4,6 +4,10 @@ url: https://st525.github.io
 description: 2D character and effects animation by Andrew Yen.
 plugins:
   - jekyll-redirect-from
+  - jekyll-sitemap
+# Paste the codes from Google Search Console / Bing Webmaster Tools (HTML-tag method) to verify ownership.
+google_site_verification:
+bing_site_verification:
 exclude:
   - README.md
   - Gemfile

@@ -1,0 +1,23 @@
+{%- comment -%}JSON-LD structured data: who Andrew is (Person + WebSite) on the home and About pages, and a Movie entry on each film page.{%- endcomment -%}
+{%- capture same_as -%}{%- for link in site.data.social -%}{%- if link.external -%}"{{ link.url }}",{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- capture person -%}
+{"@type": "Person", "@id": "{{ site.url }}/#andrew-yen", "name": "Andrew Yen", "alternateName": "Space Traveller", "url": "{{ site.url }}/", "image": "{{ site.url }}/assets/images/me.jpg", "jobTitle": "2D Animator and Compositor", "description": "{{ site.description | escape }}", "email": "mailto:spacetraveller525@gmail.com", "nationality": "Taiwan", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Savannah College of Art and Design"}, "homeLocation": {"@type": "Place", "name": "Atlanta, GA"}, "knowsAbout": [{% for skill in site.data.about.skills %}"{{ skill }}"{% unless forloop.last %}, {% endunless %}{% endfor %}], "sameAs": [{{ same_as | split: "," | join: ", " }}]}
+{%- endcapture -%}
+{%- if page.url == "/" -%}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+{{ person }},
+{"@type": "WebSite", "@id": "{{ site.url }}/#website", "name": "{{ site.title }}", "alternateName": "Andrew Yen portfolio", "url": "{{ site.url }}/", "description": "{{ site.description | escape }}", "author": {"@id": "{{ site.url }}/#andrew-yen"}, "inLanguage": "en"}
+]}
+</script>
+{%- elsif page.nav == "about" -%}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ProfilePage", "url": "{{ site.url }}{{ page.url }}", "name": "{{ page.title | escape }}", "mainEntity": {{ person }}}
+</script>
+{%- elsif page.film -%}
+{%- assign schema_film = site.data.films.films | where: "slug", page.film | first -%}
+{%- assign film_image = schema_film.poster.src | default: schema_film.stills.first.src -%}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Movie", "name": "{{ schema_film.title | escape }}", "url": "{{ site.url }}{{ page.url }}", "description": "{{ schema_film.description | strip | escape }}", "genre": "Animated short film"{% if film_image %}, "image": "{{ site.url }}{{ film_image }}"{% endif %}{% if schema_film.embed %}, "trailer": {"@type": "VideoObject", "name": "{{ schema_film.title | escape }}", "description": "{{ schema_film.description | strip | escape }}", "embedUrl": "{{ schema_film.embed }}"{% if film_image %}, "thumbnailUrl": "{{ site.url }}{{ film_image }}"{% endif %}}{% endif %}, "contributor": {{ person }}}
+</script>
+{%- endif -%}
