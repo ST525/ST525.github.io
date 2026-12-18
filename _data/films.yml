@@ -7,6 +7,7 @@ films:
   description: >-
     A cowardly little girl encounters a monster in the shadows while trying to go to the bathroom at night, but as she runs away, she realizes that she is not the only one who is afraid.
   embed: https://www.youtube-nocookie.com/embed/A_nuYRrIqb0
+  uploaded: 2026-05-25
   roles:
   - Compositing Lead
   - Editor
@@ -34,6 +35,7 @@ films:
   url: /films/graduation-trip/
   year: 2026 · Animated short
   embed: https://www.youtube-nocookie.com/embed/c6Gm4HxVJX4
+  uploaded: 2026-10-30
   description: >-
     When the graduation trip gets cancelled during the pandemic, three high school friends plan to have their own imaginary trip on a video call to enjoy their last time together before they all go into the next chapter of their lives.
   roles:
@@ -73,6 +75,7 @@ films:
   year: 2025 · Animated short
   description: Office worker pursues happiness from his dull desk job.
   embed: https://www.youtube-nocookie.com/embed/s233VhYstE0
+  uploaded: 2025-10-19
   roles:
   - Production Manager
   - Compositor
@@ -83,6 +86,7 @@ films:
   description: A haunting animated short that delves into the eerie atmosphere of nighttime.
     Directed, animated and designed from concept to completion.
   embed: https://www.youtube-nocookie.com/embed/VNXa0pUEEcg
+  uploaded: 2025-10-19
   roles:
   - Director
   - Animator
