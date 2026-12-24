@@ -1040,7 +1040,7 @@ $frame-wood: linear-gradient(135deg, #2e2a26 0%, #141210 38%, #1f1b18 68%, #0b0a
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   align-items: start;
-  gap: 0 clamp(0.75rem, 1.4vw, 1rem);
+  gap: 0 clamp(1rem, 2vw, 1.5rem);
 }
 
 .pin-board.is-masonry {
@@ -1053,7 +1053,7 @@ $frame-wood: linear-gradient(135deg, #2e2a26 0%, #141210 38%, #1f1b18 68%, #0b0a
 }
 
 .pin {
-  margin: 0 0 clamp(0.75rem, 1.4vw, 1rem);
+  margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .pin-frame {
