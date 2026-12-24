@@ -716,7 +716,7 @@ sections:
   - title: Fall
     meta: Oil on canvas
     year: "2016"
-    dims: "???"
+    dims: "41 × 31 cm"
     src: /assets/images/fall_paint.jpg
     thumb: /assets/images/thumbs/fall_paint.jpg
     type: image
@@ -734,7 +734,7 @@ sections:
   - title: Sunset
     meta: Oil on canvas
     year: "2014"
-    dims: "???"
+    dims: "30 × 40 cm"
     src: /assets/images/sunset_paint.jpg
     thumb: /assets/images/thumbs/sunset_paint.jpg
     type: image
@@ -754,7 +754,7 @@ sections:
   - title: Flower
     meta: Oil on canvas
     year: "2014"
-    dims: "???"
+    dims: "40 × 30 cm"
     src: /assets/images/flower_paint.jpg
     thumb: /assets/images/thumbs/flower_paint.jpg
     type: image
@@ -763,7 +763,7 @@ sections:
   - title: Rocky Island
     meta: Oil on canvas
     year: "2016"
-    dims: "???"
+    dims: "35 × 27 cm"
     src: /assets/images/rock_paint.jpg
     thumb: /assets/images/thumbs/rock_paint.jpg
     type: image
@@ -772,7 +772,7 @@ sections:
   - title: Trees on Mountain
     meta: Oil on canvas
     year: "2017"
-    dims: "???"
+    dims: "45 × 33 cm"
     src: /assets/images/tree_mountain_paint.jpg
     thumb: /assets/images/thumbs/tree_mountain_paint.jpg
     type: image
