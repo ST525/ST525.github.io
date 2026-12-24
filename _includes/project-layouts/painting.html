@@ -50,11 +50,14 @@
     {% for item in items %}
       {%- assign parts = item.dims | split: "×" -%}
       {%- assign scale = 1 -%}
+      {%- assign ratio = 1 -%}
       {%- if parts.size == 2 and max_w > 0 -%}
+        {%- assign h = parts[0] | strip | plus: 0 -%}
         {%- assign w = parts[1] | remove: "cm" | strip | plus: 0 -%}
         {%- assign scale = w | times: 1.0 | divided_by: max_w | round: 3 -%}
+        {%- assign ratio = h | times: 1.0 | divided_by: w | round: 3 -%}
       {%- endif -%}
-      <figure class="pin reveal" style="--pin-scale: {{ scale }}">
+      <figure class="pin reveal" style="--pin-scale: {{ scale }}; --pin-ratio: {{ ratio }}">
         <div class="pin-frame" data-lightbox="paint"
           data-src="{{ item.src }}" data-type="image" data-title="{{ item.title }}" data-meta="{{ item.meta }} · {{ item.year }} · {{ item.dims }}">
           <img src="{{ item.thumb | default: item.src }}" alt="{{ item.alt | default: item.title }}" loading="lazy">
