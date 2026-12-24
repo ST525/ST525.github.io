@@ -716,7 +716,7 @@ sections:
   - title: Fall
     meta: Oil on canvas
     year: "2016"
-    dims: "41 × 31 cm"
+    dims: "31 × 41 cm"
     src: /assets/images/fall_paint.jpg
     thumb: /assets/images/thumbs/fall_paint.jpg
     type: image
@@ -763,7 +763,7 @@ sections:
   - title: Rocky Island
     meta: Oil on canvas
     year: "2016"
-    dims: "35 × 27 cm"
+    dims: "27 × 35 cm"
     src: /assets/images/rock_paint.jpg
     thumb: /assets/images/thumbs/rock_paint.jpg
     type: image

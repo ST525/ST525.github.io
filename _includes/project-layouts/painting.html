@@ -37,9 +37,24 @@
   <div class="section-head">
     <h2 class="section-title">All works</h2>
   </div>
+  {%- comment -%} dims are height × width; pins are scaled to the widest painting so sizes read true to life. {%- endcomment -%}
+  {%- assign max_w = 0 -%}
+  {%- for item in items -%}
+    {%- assign parts = item.dims | split: "×" -%}
+    {%- if parts.size == 2 -%}
+      {%- assign w = parts[1] | remove: "cm" | strip | plus: 0 -%}
+      {%- if w > max_w -%}{%- assign max_w = w -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
   <div class="pin-board" data-pin-board>
     {% for item in items %}
-      <figure class="pin reveal">
+      {%- assign parts = item.dims | split: "×" -%}
+      {%- assign scale = 1 -%}
+      {%- if parts.size == 2 and max_w > 0 -%}
+        {%- assign w = parts[1] | remove: "cm" | strip | plus: 0 -%}
+        {%- assign scale = w | times: 1.0 | divided_by: max_w | round: 3 -%}
+      {%- endif -%}
+      <figure class="pin reveal" style="--pin-scale: {{ scale }}">
         <div class="pin-frame" data-lightbox="paint"
           data-src="{{ item.src }}" data-type="image" data-title="{{ item.title }}" data-meta="{{ item.meta }} · {{ item.year }} · {{ item.dims }}">
           <img src="{{ item.thumb | default: item.src }}" alt="{{ item.alt | default: item.title }}" loading="lazy">
