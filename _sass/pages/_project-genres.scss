@@ -1057,8 +1057,6 @@ $frame-wood: linear-gradient(135deg, #2e2a26 0%, #141210 38%, #1f1b18 68%, #0b0a
 }
 
 .pin-frame {
-  width: calc(var(--pin-scale, 1) * 100%);
-  margin-inline: auto;
   overflow: hidden;
   border: clamp(5px, 0.6vw, 9px) solid $frame-ink;
   border-image: $frame-wood 1;
