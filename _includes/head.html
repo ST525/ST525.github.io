@@ -15,14 +15,25 @@
     if (themeColor) themeColor.content = theme === 'light' ? '#f7f6f3' : '#121212';
   })();
 </script>
+{%- assign meta_description = page.description -%}
+{%- if page.description_from == 'films' -%}
+  {%- capture film_list -%}
+    {%- for film in site.data.films.films -%}
+      {%- assign film_year = film.year | split: ' · ' | first -%}
+      {%- if forloop.last %} and {% elsif forloop.first == false %}, {% endif -%}
+      {{- film.title }} ({{ film_year }})
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign meta_description = 'Animated short films by Andrew Yen (Space Traveller): ' | append: film_list | append: '.' -%}
+{%- endif -%}
 <title>{{ page.title }}</title>
-<meta name="description" content="{{ page.description }}">
+<meta name="description" content="{{ meta_description }}">
 {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:title" content="{{ page.title }}">
-<meta property="og:description" content="{{ page.description }}">
+<meta property="og:description" content="{{ meta_description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 {%- assign share_image = page.image -%}
 {%- if page.image -%}{%- assign share_alt = page.image_alt | default: page.title -%}{%- endif -%}
@@ -35,7 +46,7 @@
 <meta property="og:image:alt" content="{{ share_alt | default: 'Andrew Yen, 2D animator and compositor' }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page.title }}">
-<meta name="twitter:description" content="{{ page.description }}">
+<meta name="twitter:description" content="{{ meta_description }}">
 <meta name="twitter:image" content="{{ site.url }}{{ share_image | default: '/assets/images/me.jpg' }}">
 {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
 {% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
