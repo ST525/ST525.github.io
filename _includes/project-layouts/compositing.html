@@ -62,7 +62,7 @@
     <h2 class="comp-title">{{ shot.title }}</h2>
   </div>
 
-  <ol class="comp-passes" role="group" aria-label="Passes">
+  <ol class="comp-passes" aria-label="Passes">
     {% for stage in shot.stages %}
     <li><button type="button" class="comp-pass" data-comp-pass><span class="comp-pass-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ stage.label }}</button></li>
     {% endfor %}

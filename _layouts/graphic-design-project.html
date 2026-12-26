@@ -74,10 +74,11 @@ layout: default
     <div class="gd-block reveal">
       {% if block.heading %}<h2 class="gd-block-title">{{ block.heading }}</h2>{% endif %}
       {% if block.kind == 'notes' %}
+        {% if block.heading %}{% assign note_tag = 'h3' %}{% else %}{% assign note_tag = 'h2' %}{% endif %}
         <div class="gd-notes">
           {% for note in block.items %}
             <div class="gd-note">
-              {% if note.label %}<h3 class="gd-note-label">{{ note.label }}</h3>{% endif %}
+              {% if note.label %}<{{ note_tag }} class="gd-note-label">{{ note.label }}</{{ note_tag }}>{% endif %}
               {% if note.text_zh %}<p lang="zh-Hant">{{ note.text_zh }}</p>{% endif %}
               <p{% if note.text_zh %} lang="en"{% endif %}>{{ note.text }}</p>
             </div>
