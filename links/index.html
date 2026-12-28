@@ -1,0 +1,39 @@
+---
+layout: links
+title: Andrew Yen · Links
+description: Andrew Yen (Space Traveller), 2D animator and compositor. Portfolio, LinkedIn, YouTube, Instagram, email and the Shadow Play fundraiser.
+image: /assets/images/films/shadowplay/shadowplay-still-04.jpg
+image_alt: "The girl walks down a dark hallway toward a single circle of light."
+nav: links
+sitemap: false
+---
+{% assign l = site.data.links %}
+<header class="links-id">
+  <img class="links-avatar" src="/assets/icons/icon-192.png" width="96" height="96" alt="">
+  <h1 class="links-name">Andrew Yen</h1>
+  <p class="links-tag">2D animator and compositor</p>
+</header>
+
+<div class="links-stack">
+  <a class="links-feature" href="{{ l.featured.url }}" target="_blank" rel="noopener">
+    <img class="links-feature-img" src="{{ l.featured.image }}" alt="{{ l.featured.image_alt }}" width="1280" height="720">
+    <span class="links-feature-body">
+      <span class="links-feature-title">{{ l.featured.title }}</span>
+      <span class="links-feature-text">{{ l.featured.text }}</span>
+      <span class="links-feature-cta">{{ l.featured.cta }} {% include icons/arrow.svg %}</span>
+    </span>
+  </a>
+
+  <ul class="links-list" role="list">
+    {% for item in l.links %}
+    <li>
+      <a class="links-row" href="{{ item.url }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>
+        {% capture icon_file %}icons/{{ item.icon }}.svg{% endcapture %}
+        <span class="links-row-icon">{% include {{ icon_file }} %}</span>
+        <span class="links-row-label">{{ item.label }}</span>
+        <span class="links-row-handle">{{ item.handle }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

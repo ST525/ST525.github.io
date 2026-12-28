@@ -1,0 +1,219 @@
+// Link-in-bio page (/links/): standalone, no site header or footer.
+.links-body {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -10%, var(--accent-soft), transparent 70%),
+    var(--bg);
+}
+
+.links {
+  width: min(100% - 2.5rem, 27.5rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 9vh, 5rem) 0 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.links-id {
+  text-align: center;
+}
+
+.links-avatar {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--surface-2);
+  padding: 6px;
+}
+
+.links-name {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.links-tag {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.links-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.links-feature {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+  color: #fff;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 24px 48px -24px var(--shadow-media);
+}
+
+.links-feature-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.92;
+  transition: transform 0.6s var(--ease);
+}
+
+.links-feature:hover .links-feature-img,
+.links-feature:focus-visible .links-feature-img {
+  transform: scale(1.03);
+}
+
+.links-feature-body {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3.5rem 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.55) 60%, transparent);
+}
+
+.links-feature-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.links-feature-text {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+}
+
+.links-feature-cta {
+  margin-top: 0.75rem;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.25s ease;
+}
+
+.links-feature-cta svg {
+  width: 16px;
+  height: 16px;
+}
+
+.links-feature:hover .links-feature-cta {
+  background: var(--accent-hover);
+}
+
+.links-list {
+  list-style: none;
+  border-top: 1px solid var(--border-strong);
+}
+
+.links-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s ease;
+}
+
+.links-row svg {
+  width: 22px;
+  height: 22px;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.links-row-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.links-row-handle {
+  color: var(--faint);
+  font-size: 0.9rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.links-row:hover,
+.links-row:focus-visible {
+  color: var(--accent);
+}
+
+.links-row:hover svg,
+.links-row:focus-visible svg {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .links-row {
+    grid-template-columns: 24px 1fr;
+    row-gap: 0.1rem;
+  }
+
+  .links-row svg { grid-row: span 2; }
+
+  .links-row-handle {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+@media (min-width: 900px) {
+  .links {
+    width: min(100% - 4rem, 64rem);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: clamp(3rem, 8vw, 7rem);
+    padding: 4rem 0;
+  }
+
+  .links-id {
+    text-align: left;
+  }
+
+  .links-avatar {
+    margin: 0 0 1.5rem;
+    width: 104px;
+    height: 104px;
+  }
+
+  .links-name {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .links-tag {
+    font-size: 1.15rem;
+  }
+
+  .links-stack {
+    max-width: 30rem;
+    justify-self: end;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links-feature-img { transition: none; }
+  .links-feature:hover .links-feature-img { transform: none; }
+}
