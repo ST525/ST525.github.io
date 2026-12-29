@@ -40,6 +40,10 @@
   font-size: 1rem;
 }
 
+.links-about {
+  display: none;
+}
+
 .links-stack {
   display: flex;
   flex-direction: column;
@@ -154,12 +158,69 @@
 
 @media (min-width: 900px) {
   .links {
-    width: min(100% - 4rem, 28rem);
-    padding: 5rem 0;
+    width: min(100% - 4rem, 58rem);
+    min-height: 100vh;
+    padding: 4rem 0;
+    box-sizing: border-box;
+    flex-direction: row;
+    align-items: center;
+    gap: 5rem;
+  }
+
+  .links-id {
+    flex: 1 1 0;
+    text-align: left;
+  }
+
+  .links-avatar {
+    margin: 0 0 1.5rem;
   }
 
   .links-name {
-    font-size: 2.5rem;
+    font-size: 3rem;
+  }
+
+  .links-tag {
+    font-size: 1.1rem;
+  }
+
+  .links-about {
+    display: block;
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .links-about-bio {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 34rem;
+  }
+
+  .links-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .links-fact dt {
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .links-fact dd {
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .links-stack {
+    flex: 0 0 24rem;
   }
 }
 

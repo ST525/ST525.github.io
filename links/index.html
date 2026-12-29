@@ -12,6 +12,17 @@ sitemap: false
   <img class="links-avatar" src="/assets/icons/icon-192.png" width="96" height="96" alt="">
   <h1 class="links-name">Andrew Yen</h1>
   <p class="links-tag">2D animator and compositor</p>
+  <div class="links-about">
+    <p class="links-about-bio">{{ site.data.about.bio[0] }}</p>
+    <dl class="links-facts">
+      {% for fact in site.data.about.facts %}
+      <div class="links-fact">
+        <dt>{{ fact.label }}</dt>
+        <dd>{{ fact.value }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
 </header>
 
 <div class="links-stack">
