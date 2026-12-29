@@ -1,8 +1,6 @@
 // Link-in-bio page (/links/): standalone, no site header or footer.
 .links-body {
-  background:
-    radial-gradient(ellipse 70% 45% at 50% -10%, var(--accent-soft), transparent 70%),
-    var(--bg);
+  background: var(--bg);
 }
 
 .links {
@@ -58,7 +56,6 @@
   border-radius: var(--radius);
   background: var(--accent);
   color: #fff;
-  box-shadow: 0 16px 32px -20px rgba(220, 38, 38, 0.6);
   transition: background 0.25s ease, transform 0.2s var(--ease);
 }
 
