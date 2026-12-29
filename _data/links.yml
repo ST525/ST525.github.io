@@ -1,0 +1,28 @@
+# Link-in-bio page (/links/). Not linked from the main site.
+featured:
+  title: Support Shadow Play
+  text: Our SCAD capstone film is raising funds on Crowdfundr.
+  url: https://fnd.us/82jQP0?ref=sh_aEy3V0
+  cta: Open the fundraiser
+  image: /assets/images/films/shadowplay/shadowplay-thumb.jpg
+  image_alt: "The girl walks down a dark hallway toward a single circle of light."
+links:
+- label: Portfolio
+  handle: st525.github.io
+  url: https://st525.github.io/
+  icon: file
+- label: LinkedIn
+  handle: in/spacetraveller
+  url: https://www.linkedin.com/in/spacetraveller/
+  icon: linkedin
+  external: true
+- label: YouTube
+  handle: "@spacetraveller525"
+  url: https://youtube.com/@spacetraveller525
+  icon: youtube
+  external: true
+- label: Instagram
+  handle: "@spacetraveller.525"
+  url: https://www.instagram.com/spacetraveller.525/
+  icon: instagram
+  external: true
